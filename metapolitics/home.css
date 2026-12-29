@@ -551,3 +551,21 @@ html[data-theme=dark] .paper[data-mode=latest]{--now:#eba38f}
 }
 .paper:is([data-mode=today],[data-mode=date]) :is(.mp-special-front,.mp-grand-front) .mp-front-side>.row :is(.mp-front-thumb,.cover),.paper:is([data-mode=today],[data-mode=date]) .row:is(.rank-5,.rank-6)>.cover{margin-top:16px!important}
 .paper:is([data-mode=today],[data-mode=date]) .mp-special-front .mp-front-main{padding-bottom:0!important}
+/* 이름표 줄: 이름표, 시각, 별표를 한 줄에 모은다 */
+.paper:is([data-mode=today],[data-mode=date],[data-mode=latest],[data-mode=deep]) .story-card .kicker{gap:6px!important}
+.paper:is([data-mode=today],[data-mode=date],[data-mode=latest],[data-mode=deep]) .story-card.row .rowmeta{gap:10px!important}
+.paper:is([data-mode=today],[data-mode=date],[data-mode=latest],[data-mode=deep]) .story-card.row .rowmeta .kicker{flex:none!important}
+.paper:is([data-mode=today],[data-mode=date],[data-mode=latest],[data-mode=deep]) .story-card.row .rowmeta .smallmeta{flex:1 1 auto;min-width:0;margin:0!important;height:auto;font-size:inherit;line-height:inherit;font-weight:400;color:var(--gray);display:flex;gap:6px;white-space:nowrap}
+.paper:is([data-mode=today],[data-mode=date],[data-mode=latest],[data-mode=deep]) .story-card.row .rowmeta .smallmeta *{font-size:inherit;margin:0;padding:0}
+.paper:is([data-mode=today],[data-mode=date]) .mp-front-side>.mp-slim .rowmeta .smallmeta{display:none}
+@media (max-width:1023px){
+.paper:is([data-mode=today],[data-mode=date],[data-mode=latest],[data-mode=deep]) .story-card.row :is(.headline h2,.headline>p){--g:12px!important}
+.paper:is([data-mode=today],[data-mode=date],[data-mode=latest]) .story-card.row .entry:has(.mp-front-thumb) .mp-front-thumb{margin-top:12px!important}
+.paper:is([data-mode=today],[data-mode=date],[data-mode=latest]) .story-card.row .entry:has(.mp-front-thumb){grid-template-rows:auto auto}
+.paper:is([data-mode=today],[data-mode=date],[data-mode=latest]) .story-card.row .entry:has(.mp-front-thumb) .mp-front-thumb{grid-area:1/2!important}
+.paper:is([data-mode=today],[data-mode=date],[data-mode=latest]) .story-card.row .entry:has(.mp-front-thumb) p{grid-area:2/1/auto/-1}
+.paper:is([data-mode=today],[data-mode=date]) :is(.mp-front-side,.mp-feed-grid)>.row,.paper[data-mode=latest] .mp-tl-list>.row.mp-wire-row{padding-block:20px!important}
+}
+.paper[data-mode] .story-card.row .rowmeta .smallmeta .rating{display:none!important}
+.paper[data-mode] .story-card.row .rowmeta .smallmeta>*:before{margin:0 6px 0 0!important}
+.paper[data-mode] .story-card.row .rowmeta .smallmeta .rating+*:before{content:none!important}
