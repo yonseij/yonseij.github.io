@@ -157,3 +157,18 @@ footer>p.mp-slogan.mp-slogan.mp-slogan{margin-bottom:10px}footer>.footlinks{marg
 .mpd-gist-line b{margin-right:8px;font-weight:680;color:var(--now)}
 .mp-trail-gist b{font-size:.84rem;font-weight:680;color:var(--now,var(--mp-accent,#1f6fa5))}
 @media(min-width:900px){.mpd .mpd-gist{padding:22px 26px 14px}.mpd-gist strong{font-size:1.5rem}}
+/* 이슈 글머리(넓은 화면): 대표 그림을 띠로 자르지 않고 오른쪽에 3대 2 그대로 놓는다 */
+@media(min-width:768px){.mpd-head:not(.mpd-bare){min-height:400px}.mpd-head:not(.mpd-bare) .mpd-pic{left:auto;width:min(600px,74%);background:none}.mpd-head:not(.mpd-bare) .mpd-pic img{width:100%;margin:0;-webkit-mask:none;mask:none}.mpd-head:not(.mpd-bare) .mpd-pic:after{background:linear-gradient(90deg,#10212f 0,#10212f8c 18%,#10212f00 44%)}.mpd-head:not(.mpd-bare)>div{max-width:min(600px,58%)}}
+@media(min-width:768px)and (max-width:1023px){.mpd-head:not(.mpd-bare) .mpd-pic:after{background:linear-gradient(90deg,#10212f 0,#10212fbf 40%,#10212f1a 78%)}}
+/* 둘째 이슈는 그림을 크게 놓아 지면에 강약을 준다. 셋째와 넷째는 그 옆에 쌓는다 */
+.mpd-list .mpd-wide:not(.mpd-bare){grid-template-columns:minmax(0,1fr);row-gap:18px}
+.mpd-list .mpd-wide:not(.mpd-bare) .mpd-cover{grid-area:1/1;display:block;width:100%}
+.mpd-list .mpd-wide:not(.mpd-bare) header{grid-area:2/1}
+.mpd-list .mpd-wide:not(.mpd-bare) .mpd-pic{aspect-ratio:1.6}
+.mpd-wide .mpd-deck{display:block;margin-top:7px;font-size:.95rem;font-weight:400;line-height:1.62;letter-spacing:-.012em;color:var(--soft)}
+@media(min-width:768px){.mpd-list:has(>:nth-child(4)){grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+.mpd-list>.mpd-wide:nth-child(2){grid-row:2/span 2}.mpd-list>.mpd-wide:nth-child(2):nth-last-child(-n+2){grid-row:2}
+.mpd-list>.mpd-wide h2{font-size:1.95rem}.mpd-list>.mpd-wide .mpd-line li.is-now>div>button{font-size:1.16rem}
+.mpd-list>.mpd-issue:last-child:nth-child(2),.mpd-list>.mpd-issue:last-child:nth-child(odd):nth-child(n+5){grid-column:1/-1}}
+@media(min-width:1024px){.mpd-head.mpd-who:not(.mpd-bare) .mpd-pic:after{background:linear-gradient(90deg,#10212f 0,#10212f59 7%,#10212f00 15%)}}
+@media(min-width:768px)and (max-width:1023px){.mpd-list>.mpd-issue:not(.mpd-lead,.mpd-wide,.mpd-bare){grid-template-columns:minmax(0,1fr) 124px}}
