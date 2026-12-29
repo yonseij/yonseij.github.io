@@ -116,14 +116,19 @@ const clamp=()=>{view.k=Math.min(TOP,Math.max(FLOOR(),view.k));const m=globe?80:
 const GRAT=(()=>{const L=[];for(let x=-180;x<180;x+=30){const l=[];for(let y=-75;y<=75;y+=5)l.push([x,y]);L.push(l)}for(let y=-60;y<=60;y+=30){const l=[];for(let x=-180;x<=180;x+=5)l.push([x,y]);L.push(l)}return{type:'MultiLineString',coordinates:L}})();
 const pals=()=>{if(!nat)return null;const b=feat?.bloc&&base_.blocs?.[feat.bloc];return new Set(b?b.filter(n=>n!==nat):mates().map(m=>m.n))};
 const RGRAT=ringsOf([{geometry:GRAT}]);
+/* 지구본 한가운데의 정반대편을 품은 고리(제주를 볼 때의 아메리카)는 뒷면이 가장자리를 한 바퀴 돌아 화면 전체를 덮는다. 그러면 육지와 바다가 뒤바뀌므로, 그런 고리에는 가장자리 원을 한 번 더 넣어 되돌린다.
+   품었는지는 정반대편에서 북극으로 그은 경선을 고리가 몇 번 가로지르는지로 가린다. 북극은 바다라 홀수면 안이다 */
+const holds=(g,lon,lat)=>{const T=2*Math.PI,y=neY(lat);let on=false,p=g.L[0]-lon,m=Math.floor(p/T);for(let i=1;i<g.N;i++){const q=g.L[i]-lon,n=Math.floor(q/T);if(n!==m){const e=Math.max(n,m)*T;if(g.Y[i-1]+(g.Y[i]-g.Y[i-1])*(e-p)/(q-p)>y)on=!on}p=q;m=n}return on};
 /* 큰 고리는 마흔 점씩 토막 내어, 화면 밖 토막은 끝점만 잇는다. 토막을 감싼 상자가 화면과 겹치지 않으면 채운 모양은 달라지지 않는다 */
 const walk=(c,list,step=.7,keep_)=>{const S=s0()*view.k,[tx,ty]=proj.translate(),l0=view.lon*RAD,p0=view.lat*RAD,pad=8;if(!keep_)c.beginPath();let x=0,y=0,hid=false,P,out;
- const run=g=>{let lx=0,ly=0,pen=false;const K=g.K,n=K?K.length:1;for(let q=0;q<n;q++){const k=K?K[q]:null,i0=k?(q?k.i+1:0):0,i1=k?k.j:g.N-1;if(k&&out(k)){if(g.open){pen=false;continue}if(!pen){P(g,i0);c.moveTo(x,y);pen=true}P(g,i1);c.lineTo(x,y);lx=x;ly=y;continue}
-   for(let i=i0;i<=i1;i++){P(g,i);if(hid&&g.open){pen=false;continue}if(!pen){c.moveTo(x,y);pen=true}else if(i<i1&&Math.abs(x-lx)<step&&Math.abs(y-ly)<step)continue;else c.lineTo(x,y);lx=x;ly=y}}if(!g.open)c.closePath()};
+ /* 뒷면에서 정반대편 바로 곁을 지나면 가장자리 위의 자리가 크게 뛴다. 곧게 이으면 앞면을 가로지르므로 가장자리를 따라 돈다 */
+ const to=(lx,ly,lh)=>{if(lh&&hid&&Math.abs(x-lx)+Math.abs(y-ly)>S*.2){const a=Math.atan2(ly-ty,lx-tx),b=Math.atan2(y-ty,x-tx);c.arc(tx,ty,S,a,b,Math.sin(b-a)<0)}else c.lineTo(x,y)};
+ const run=g=>{let lx=0,ly=0,lh=false,pen=false;const K=g.K,n=K?K.length:1;for(let q=0;q<n;q++){const k=K?K[q]:null,i0=k?(q?k.i+1:0):0,i1=k?k.j:g.N-1;if(k&&out(k)){if(g.open){pen=false;continue}if(!pen){P(g,i0);c.moveTo(x,y);pen=true}P(g,i1);c.lineTo(x,y);lx=x;ly=y;lh=false;continue}
+   for(let i=i0;i<=i1;i++){P(g,i);if(hid&&g.open){pen=false;continue}if(!pen){c.moveTo(x,y);pen=true}else if(i<i1&&Math.abs(x-lx)<step&&Math.abs(y-ly)<step)continue;else to(lx,ly,lh);lx=x;ly=y;lh=hid}}if(!g.open)c.closePath()};
  if(globe){const sl=Math.sin(l0),cl=Math.cos(l0),sp=Math.sin(p0),cp=Math.cos(p0),ax=-sl,ay=cl,bx=-sp*cl,by=-sp*sl,bz=cp,ex=cp*cl,ey=cp*sl,ez=sp;
   P=(g,i)=>{const V=g.V,j=i*3;let u=V[j]*ax+V[j+1]*ay,v=V[j]*bx+V[j+1]*by+V[j+2]*bz;hid=V[j]*ex+V[j+1]*ey+V[j+2]*ez<0;if(hid){const m=Math.hypot(u,v)||1;u/=m;v/=m}x=tx+S*u;y=ty-S*v};
   out=k=>{if(k.x*ex+k.y*ey+k.z*ez<k.R+.02)return false;const X=tx+S*(k.x*ax+k.y*ay),Y=ty-S*(k.x*bx+k.y*by+k.z*bz),q=S*k.R+pad;return X+q<0||X-q>W||Y+q<0||Y-q>H};
-  for(const f of list)for(const g of f.rings){const[u,v,w]=g.C,z=u*ex+v*ey+w*ez;if(Math.acos(Math.max(-1,Math.min(1,z)))>g.R+1.571)continue;const X=tx+S*(u*ax+v*ay),Y=ty-S*(u*bx+v*by+w*bz),q=S*2*Math.sin(Math.min(1.57,g.R)/2+.001);if(z>0&&g.R<1&&(X+q<0||X-q>W||Y+q<0||Y-q>H)||q<.35)continue;run(g)}return}
+  for(const f of list)for(const g of f.rings){const[u,v,w]=g.C,z=u*ex+v*ey+w*ez;if(Math.acos(Math.max(-1,Math.min(1,z)))>g.R+1.571)continue;const X=tx+S*(u*ax+v*ay),Y=ty-S*(u*bx+v*by+w*bz),q=S*2*Math.sin(Math.min(1.57,g.R)/2+.001);if(z>0&&g.R<1&&(X+q<0||X-q>W||Y+q<0||Y-q>H)||q<.35)continue;run(g);if(!g.open&&Math.acos(Math.max(-1,Math.min(1,-z)))<=g.R&&holds(g,l0+Math.PI,-p0)){c.moveTo(tx+S,ty);c.arc(tx,ty,S,0,2*Math.PI);c.closePath()}}return}
  let o=0;P=(g,i)=>{x=tx+S*(g.L[i]-o)*g.F[i];y=ty-S*g.Y[i]};
  out=k=>{if(ty-S*k.c<-pad||ty-S*k.d>H+pad)return true;const a=k.a-o,b=k.b-o;return tx+S*(b>0?b*k.f:b*k.e)<-pad||tx+S*(a>0?a*k.e:a*k.f)>W+pad};
  for(const f of list)for(const g of f.rings){if(ty-S*g.c<0||ty-S*g.d>H||S*(g.b-g.a)<.35)continue;const m=(g.a+g.b)/2,sh=Math.round((m-l0)/(2*Math.PI));for(let t=sh-1;t<=sh+1;t++){o=l0+t*2*Math.PI;if(g.a-o>Math.PI||g.b-o<-Math.PI)continue;const xa=tx+S*(g.a-o)*(g.a>o?.45:.8707),xb=tx+S*(g.b-o)*(g.b>o?.8707:.45);if(xa>W+pad||xb<-pad)continue;run(g)}}};
