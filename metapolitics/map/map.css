@@ -57,3 +57,5 @@ html[data-theme=dark] .mpg-pick{background:#1c2934;box-shadow:0 10px 34px rgb(0 
 }
 @media(max-width:700px){.mpg-bar{margin-inline:calc(-1*var(--gut));padding-inline:var(--gut)}.mpg-stage{margin-inline:calc(-1*var(--gut));border-radius:0}.mpg-ctl{inset-inline:calc(var(--gut) - 9px)}.mpg-stamp{left:var(--gut)}.mpg .mpg-bar:not(.is-ties){justify-content:space-between;gap:8px}.mpg-key{display:grid;grid-template-columns:1fr 1fr}.mpg .mpg-key button{white-space:normal;word-break:keep-all}.mpg-key button>svg{flex:none}}
 @media(prefers-reduced-motion:reduce){.mpg *,.mpg *::after{animation:none!important;transition:none!important}}
+
+.mpg-row.is-zone em i{display:block;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 75%,transparent),color-mix(in srgb,var(--c) 14%,transparent) 72%)}
