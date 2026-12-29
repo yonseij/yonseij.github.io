@@ -13,7 +13,7 @@ function key(){return new Promise(function(ok){raw?ok():wait.push(ok)}).then(fun
 function open(x){return key().then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(x.iv)},k,b64(x.ct))}).then(function(z){return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).text()})}
 /* 잠긴 자료를 부르면 풀어서 건넨다. 부르는 쪽은 잠긴 줄 모른다 */
 var fetch0=window.fetch;window.fetch=function(u,o){var p=new URL(typeof u==="string"?u:u.url||u,location.href);
-if(p.origin!==location.origin||!/^\/metapolitics\/(data\/20[\d-]+|power\/[^\/]+)\.json$/.test(p.pathname))return fetch0.apply(this,arguments);
+if(p.origin!==location.origin||!/^\/metapolitics\/(data\/20[\d-]+|(?:power|map)\/[^\/]+)\.json$/.test(p.pathname))return fetch0.apply(this,arguments);
 return fetch0.apply(this,arguments).then(function(r){if(!r.ok)return r;return r.text().then(function(t){var x;try{x=JSON.parse(t)}catch(e){}
 return x&&x.mp===1&&x.ct?open(x).then(function(s){return new Response(s,{status:200,headers:{"Content-Type":"application/json"}})}):new Response(t,{status:200,headers:{"Content-Type":"application/json"}})})})};
 /* 인물 글: 잠긴 본문을 풀어 제자리에 넣고, 안에 든 스크립트를 다시 살린다 */
