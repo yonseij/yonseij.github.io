@@ -818,3 +818,5 @@ html[data-theme=dark] .mpv{--now:#eba38f}
 .paper .mp-menu-size span{min-width:4.2em;font-size:1rem;font-weight:700;text-align:center;letter-spacing:-.03em}
 .paper .mp-menu button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(min-width:768px){.mask:has(>.sheet.is-menu){align-items:center}.paper[data-mode] .sheet.is-menu{width:min(100%,440px);padding:24px 32px 16px}}
+/* 브리핑: 별표는 다른 화면과 같은 크기로 */
+.paper[data-mode] .brief .rowmeta .rating:not(.urgent),.paper[data-mode] .brief .rowmeta .rating>span{font-size:.75rem;letter-spacing:.09em;color:var(--red)}
