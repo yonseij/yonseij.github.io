@@ -690,3 +690,24 @@ html[data-theme=dark] .mpv{--now:#eba38f}
 .paper[data-mode] .story figcaption{display:block!important;text-align:left!important}
 .paper[data-mode] .story figcaption :is(.mp-cap,.mp-credit){display:inline!important;font-size:inherit!important;float:none!important;color:inherit;text-align:left}
 @media (min-width:1024px){.paper.reading[data-mode] .story .by>*{flex:none;margin:0}.paper.reading[data-mode] .story .by>.mp-kit{margin-left:auto}}
+/* 이름표는 이슈 이름이다. 길면 시각과 별표를 밀지 않고 줄인다 */
+.paper:is([data-mode=today],[data-mode=date],[data-mode=latest],[data-mode=deep]) .story-card .rowmeta .kicker{display:block!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.paper:is([data-mode=today],[data-mode=date],[data-mode=latest],[data-mode=deep]) .story-card.row .rowmeta .kicker{flex:0 1 auto!important}
+.paper:is([data-mode=today],[data-mode=date],[data-mode=latest],[data-mode=deep]) .story-card.row .rowmeta .smallmeta{flex:none!important}
+.paper:is([data-mode=today],[data-mode=date],[data-mode=latest],[data-mode=deep]) .story-card .rowmeta .rating{margin-left:auto!important}
+.paper:is([data-mode=today],[data-mode=date]) .mp-front-side>.mp-slim .rowmeta{padding-right:131px!important}
+.paper:is([data-mode=today],[data-mode=date]) .mp-front-side>.mp-slim .rowmeta .rating{margin-left:0!important}
+@media (max-width:1023px){
+.paper:is([data-mode=today],[data-mode=date],[data-mode=deep]) .story-card.row .rowmeta .smallmeta>span:not(.rating){display:none}
+.paper:is([data-mode=today],[data-mode=date],[data-mode=deep]) .story-card.row .rowmeta .smallmeta>span+time:before{content:none!important}
+.paper[data-mode=latest] .story-card.row .rowmeta .smallmeta{display:none}
+}
+.paper[data-mode] .story-card.row .rowmeta .smallmeta>*:before{padding:0!important}
+.paper:is([data-mode=today],[data-mode=date]) .mp-front-side>.mp-slim .rowmeta .kicker,.paper:is([data-mode=today],[data-mode=date]) .mp-front-side>.mp-slim .rowmeta .kicker span{font-size:.8125rem!important;letter-spacing:-.035em!important}
+.paper:is([data-mode=today],[data-mode=date]) .mp-front-side>.mp-slim .rowmeta{gap:8px!important}
+.paper:is([data-mode=today],[data-mode=date]) .mp-front-side>.mp-slim .rowmeta .rating{font-size:.6875rem;letter-spacing:.03em}
+.paper[data-mode] .mp-date-trigger .mp-issue-at{color:inherit;font-weight:400;margin:0}
+.paper[data-mode] .mp-date-trigger .mp-issue-ho{margin:0}
+.paper[data-mode] .mp-date-trigger .mp-issue-ho:before{margin:0 7px 0 0!important}
+@media (min-width:531px){.paper[data-mode] .mp-date-trigger{gap:7px}.paper[data-mode] .mp-date-trigger .mp-issue-at:before{content:"·";margin-right:7px}}
+@media (max-width:530px){.paper[data-mode] .mp-date-trigger{display:grid!important;grid-template-columns:auto auto;gap:3px 5px!important;justify-content:end}.paper[data-mode] .mp-date-trigger .mp-issue-ho:before{content:"·"!important;margin:0 5px 0 0!important}.paper[data-mode] .mp-date-trigger .mp-issue-at{grid-column:1/-1;text-align:right;color:var(--ink);font-weight:600}}
