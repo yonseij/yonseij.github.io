@@ -85,8 +85,8 @@ html[data-theme=dark] .mp-rate{border-color:#34444f;background:#17212a;color:#e6
 .mpd-delta{max-width:36rem}}
 @media(forced-colors:active){.mpd-line li.is-now:after{background:Highlight;forced-color-adjust:none}}
 /* 휴대폰 상단 탭: 칸 너비가 아니라 글자와 글자 사이를 똑같이 띄운다. 누르는 넓이는 :before로 넓힌다 */
-@media(max-width:767px){.paper[data-mode] .mp-sections{justify-content:space-between;gap:0;padding-inline:var(--gut)}/* 글자 너비와 빈칸이 비슷해야 한 줄로 묶여 보인다. 로마자는 한글보다 커 보여 조금 줄인다 */
-.paper[data-mode] .mp-sections>:is(button,a){position:relative;min-width:0;padding-inline:0;font-size:clamp(15px,4.23vw,18.2px)}.paper[data-mode] .mp-sections>:is(button,a):before{content:"";position:absolute;inset:0 -10px}.paper[data-mode] .mp-sections>.mp-prism-tab{font-size:calc(clamp(15px,4.23vw,18.2px)*.94);letter-spacing:.02em;margin:0 -.08em 0 -.045em}}
+@media(max-width:767px){.paper[data-mode] .mp-sections{justify-content:space-between;gap:0;padding-inline:var(--gut)}/* 글자 너비와 빈칸이 비슷해야 한 줄로 묶여 보인다. 로마자는 한글보다 커 보여 조금 줄이되, 밑선이 어긋나지 않게 단추가 아니라 안의 글자만 줄인다 */
+.paper[data-mode] .mp-sections>:is(button,a){position:relative;min-width:0;padding-inline:0;font-size:clamp(15px,4.23vw,18.2px)}.paper[data-mode] .mp-sections>:is(button,a):before{content:"";position:absolute;inset:0 -10px}.paper[data-mode] .mp-sections>.mp-prism-tab{font-family:inherit;margin:0 -.075em 0 -.042em}.paper[data-mode] .mp-sections>.mp-prism-tab>span{font-family:"MetaPolitics Sans",var(--mp);font-size:.94em;line-height:1;letter-spacing:.02em}}
 @media(max-width:767px)and (pointer:coarse){.paper[data-mode] .mp-sections{padding-inline:calc(var(--gut) - 2px) calc(var(--gut) + 2px)}}
 @media(max-width:359px){.paper[data-mode] .mp-sections>:is(button,a):before{inset-inline:-7px}}
 /* 맨 아래 줄 간격. 누르는 높이는 28px을 지킨다 */
