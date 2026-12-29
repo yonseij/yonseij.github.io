@@ -143,3 +143,17 @@ html[data-theme=dark] .mp-rate{border-color:#34444f;background:#17212a;color:#e6
 footer>p.mp-slogan.mp-slogan.mp-slogan{margin-bottom:10px}footer>.footlinks{margin-top:4px}footer>.footlinks button{min-height:32px;padding:0}footer>.mp-guide>div>:is(button,span){min-height:28px;padding-block:0}
 /* 편집국 입구: 소개 화면 마지막 문단의 '기록'. 본문과 똑같이 보이게 둔다 */
 .about-copy .mp-about-desk,.about-copy .mp-about-desk:visited{color:inherit;font:inherit;text-decoration:none;border:0;background:none;-webkit-tap-highlight-color:transparent}
+
+/* 이슈 정리 */
+.mpd .mpd-gist{display:block;width:100%;margin:22px 0 14px;padding:18px 20px 12px;border-top:2px solid var(--now);background:var(--mp-surface,#eef2f5);text-align:left}
+.mpd-gist>*{display:block}
+.mpd-gist .mpd-gist-tag{font-size:.86rem;line-height:1.4;color:var(--soft,var(--gray))}
+.mpd-gist-tag b{margin-right:9px;font-weight:680;color:var(--now)}
+.mpd-gist strong{margin-top:7px;font-size:1.3rem;line-height:1.36;font-weight:720;letter-spacing:-.03em;text-wrap:pretty}
+.mpd-gist strong+span{margin-top:8px;font-size:.96rem;line-height:1.62;color:var(--mp-sub,#42596d)}
+.mpd-gist em{display:inline-flex;align-items:center;gap:3px;min-height:40px;font-style:normal;font-size:.9rem;font-weight:600;color:var(--now)}
+.mpd-gist:hover strong{color:var(--now)}
+.mpd .mpd-gist-line{display:block;width:100%;min-height:44px;margin-top:8px;padding:9px 0 0;font-size:.95rem;line-height:1.45;font-weight:560;text-align:left}
+.mpd-gist-line b{margin-right:8px;font-weight:680;color:var(--now)}
+.mp-trail-gist b{font-size:.84rem;font-weight:680;color:var(--now,var(--mp-accent,#1f6fa5))}
+@media(min-width:900px){.mpd .mpd-gist{padding:22px 26px 14px}.mpd-gist strong{font-size:1.5rem}}
