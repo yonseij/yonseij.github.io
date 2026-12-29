@@ -710,3 +710,57 @@ html[data-theme=dark] .mpv{--now:#eba38f}
 .paper[data-mode] .mp-date-trigger .mp-issue-ho:before{margin:0 7px 0 0!important}
 @media (min-width:531px){.paper[data-mode] .mp-date-trigger{gap:7px}.paper[data-mode] .mp-date-trigger .mp-issue-at:before{content:"·";margin-right:7px}}
 @media (max-width:530px){.paper[data-mode] .mp-date-trigger{display:grid!important;grid-template-columns:auto auto;gap:3px 5px!important;justify-content:end}.paper[data-mode] .mp-date-trigger .mp-issue-ho:before{content:"·"!important;margin:0 5px 0 0!important}.paper[data-mode] .mp-date-trigger .mp-issue-at{grid-column:1/-1;text-align:right;color:var(--ink);font-weight:600}}
+
+/* ── 제목 크기와 굵기의 기준 ──
+   목록에 나오는 모든 기사 제목은 여기서만 정한다. 앞의 제목 크기 규칙은 이것이 덮는다.
+   1) 자리(--hb)가 기본 크기를, 별점(--hk, --hw)이 배율과 굵기를 정한다. 별 하나와 둘은 같고, 셋은 주로 굵기로, 넷부터 크기로도 가른다.
+   2) 첫머리 톱만 별점마다 크기를 따로 적는다(--ht). 평소의 톱은 별 셋, 60px 안팎의 큰 제목은 호외(별 여섯)에만 쓴다.
+   3) 서른 자가 넘는 톱 제목은 0.88배. 휴대폰에서는 줄이지 않는다.
+   기사 본문 화면의 제목은 별점과 상관없이 같다(.story h1).
+   톱 px      별1·2   3    4    5    6
+   PC 1280~    36    40   46   54   64
+   1024~       32    36   41   47   56
+   768~        30    33   37   42   50
+   휴대폰       23    24   26   29   34
+   굵기(톱)    680   700  720  760  800 */
+.paper[data-mode] .story-card{--hk:1;--hw:620;--hb:1.2rem;--hl:1.32;--ht:1.4375rem;--htw:680}
+.paper[data-mode] .story-card.rank-3{--hk:1.04;--hw:670;--ht:1.5rem;--htw:700}
+.paper[data-mode] .story-card.rank-4{--hk:1.12;--hw:710;--ht:1.625rem;--htw:720}
+.paper[data-mode] .story-card.rank-5{--hk:1.2;--hw:750;--ht:1.8125rem;--htw:760}
+.paper[data-mode] .story-card.rank-6{--hk:1.3;--hw:780;--ht:2.125rem;--htw:800}
+.paper[data-mode] .mp-wire-grid>.story-card{--hb:1.125rem;--hl:1.4}
+.paper[data-mode=latest] .story-card{--hb:1.17rem}
+.paper[data-mode=deep] .story-card.feature{--hb:1.4375rem;--hl:1.25}
+@media (min-width:768px){
+.paper[data-mode] .story-card{--ht:1.875rem}
+.paper[data-mode] .story-card.rank-3{--ht:2.0625rem}
+.paper[data-mode] .story-card.rank-4{--ht:2.3125rem}
+.paper[data-mode] .story-card.rank-5{--ht:2.625rem}
+.paper[data-mode] .story-card.rank-6{--ht:3.125rem}
+.paper[data-mode=latest] .story-card{--hb:1.375rem}
+.paper[data-mode=deep] .story-card{--hb:1.375rem}
+.paper[data-mode=deep] .story-card.feature{--hb:1.875rem}
+}
+@media (min-width:1024px){
+.paper[data-mode] .story-card{--ht:2rem;--hb:1.3125rem}
+.paper[data-mode] .story-card.rank-3{--ht:2.25rem}
+.paper[data-mode] .story-card.rank-4{--ht:2.5625rem}
+.paper[data-mode] .story-card.rank-5{--ht:2.9375rem}
+.paper[data-mode] .story-card.rank-6{--ht:3.5rem}
+.paper[data-mode] .mp-front-side>.story-card.mp-side-big{--hb:1.625rem;--hl:1.28}
+.paper[data-mode] .mp-front-side>.story-card.mp-slim{--hb:1.1875rem;--hl:1.39}
+.paper[data-mode=latest] .story-card{--hb:1.4rem;--hl:1.36}
+.paper[data-mode=latest] .story-card.mp-tl-top{--hb:1.625rem;--hl:1.3}
+.paper[data-mode=deep] .story-card{--hb:1.6rem;--hl:1.27}
+.paper[data-mode=deep] .story-card.feature{--hb:2.0625rem;--hl:1.22}
+}
+@media (min-width:1280px){
+.paper[data-mode] .story-card{--ht:2.25rem}
+.paper[data-mode] .story-card.rank-3{--ht:2.5rem}
+.paper[data-mode] .story-card.rank-4{--ht:2.875rem}
+.paper[data-mode] .story-card.rank-5{--ht:3.375rem}
+.paper[data-mode] .story-card.rank-6{--ht:4rem}
+}
+.paper[data-mode][data-mode][data-mode] .story-card.story-card .headline h2.mp-long,.paper[data-mode][data-mode][data-mode] .story-card.story-card .headline h2{font-size:calc(var(--hb)*var(--hk))!important;font-weight:var(--hw)!important;line-height:var(--hl)!important}
+.paper:is([data-mode=today],[data-mode=date])[data-mode][data-mode] .mp-front-main>.story-card.feature.feature .headline h2{font-size:var(--ht)!important;font-weight:var(--htw)!important;line-height:1.2!important;letter-spacing:-.046em!important}
+@media (min-width:768px){.paper:is([data-mode=today],[data-mode=date])[data-mode][data-mode] .mp-front-main>.story-card.feature.feature .headline h2.mp-long{font-size:calc(var(--ht)*.88)!important}}
