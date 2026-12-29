@@ -165,10 +165,34 @@ footer>p.mp-slogan.mp-slogan.mp-slogan{margin-bottom:10px}footer>.footlinks{marg
 .mpd-list .mpd-wide:not(.mpd-bare) .mpd-cover{grid-area:1/1;display:block;width:100%}
 .mpd-list .mpd-wide:not(.mpd-bare) header{grid-area:2/1}
 .mpd-list .mpd-wide:not(.mpd-bare) .mpd-pic{aspect-ratio:1.6}
-.mpd-wide .mpd-deck{display:block;margin-top:7px;font-size:.95rem;font-weight:400;line-height:1.62;letter-spacing:-.012em;color:var(--soft)}
 @media(min-width:768px){.mpd-list:has(>:nth-child(4)){grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
 .mpd-list>.mpd-wide:nth-child(2){grid-row:2/span 2}.mpd-list>.mpd-wide:nth-child(2):nth-last-child(-n+2){grid-row:2}
-.mpd-list>.mpd-wide h2{font-size:1.95rem}.mpd-list>.mpd-wide .mpd-line li.is-now>div>button{font-size:1.16rem}
+.mpd-list>.mpd-wide h2{font-size:1.95rem}
 .mpd-list>.mpd-issue:last-child:nth-child(2),.mpd-list>.mpd-issue:last-child:nth-child(odd):nth-child(n+5){grid-column:1/-1}}
 @media(min-width:1024px){.mpd-head.mpd-who:not(.mpd-bare) .mpd-pic:after{background:linear-gradient(90deg,#10212f 0,#10212f59 7%,#10212f00 15%)}}
 @media(min-width:768px)and (max-width:1023px){.mpd-list>.mpd-issue:not(.mpd-lead,.mpd-wide,.mpd-bare){grid-template-columns:minmax(0,1fr) 124px}}
+/* 이슈 카드의 글: 시간표 대신 최신 기사를 머리로 세우고, 앞선 기사와 다음 일정은 줄로 받친다 */
+.mpd-brief{grid-column:1/-1;min-width:0}
+.mpd-now{display:block;width:100%}
+.mpd-now time{display:block;font-size:.84rem;font-weight:660;color:var(--now)}
+.mpd-now strong{display:block;margin-top:4px;font-size:1.12rem;line-height:1.42;font-weight:660;letter-spacing:-.022em;text-wrap:pretty}
+.mpd-deck{display:block;margin-top:9px;font-size:.96rem;font-weight:400;line-height:1.66;letter-spacing:-.012em;color:var(--soft)}
+.mpd-brief ul{list-style:none;margin:16px 0 0;padding:0}
+.mpd-brief li{border-top:1px solid var(--axis,var(--line))}
+.mpd-brief li button{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline;width:100%;padding:11px 0;line-height:1.45;font-size:.97rem}
+.mpd-brief time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mpd-brief li time{font-size:.82rem;color:var(--soft,var(--gray))}
+.mpd-coming{display:flex;gap:10px;align-items:baseline;margin:0;padding:12px 0 0;border-top:1px solid var(--axis,var(--line));font-size:.9rem;line-height:1.5;color:var(--soft,var(--gray))}
+.mpd-coming b{font-weight:680;color:var(--now)}
+.mpd-now:hover strong,.mpd-brief li button:hover span{color:var(--now)}
+.mpd-lead .mpd-brief{padding:20px var(--gut) 26px}
+.mpd-lead .mpd-now strong{font-size:1.24rem}
+@media(min-width:768px){.mpd-lead{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr)}
+.mpd-lead .mpd-pic:after{content:none}
+.mpd-lead:not(.mpd-bare) header{margin:0;padding:38px 36px 0}
+.mpd-lead:not(.mpd-bare) .mpd-brief{grid-area:2/2;align-self:end;padding:24px 36px 30px}
+.mpd-lead.mpd-bare .mpd-brief{grid-column:1/-1;padding:24px 40px 30px}
+.mpd-issue.mpd-lead h2{font-size:clamp(1.9rem,3.1vw,2.4rem)}
+.mpd-list>.mpd-wide .mpd-now strong{font-size:1.24rem}}
+.mpd-coming b,.mpd-coming time{flex:none}
+@media(min-width:1024px){.mpd-head:not(.mpd-bare) .mpd-pic:after,.mpd-head.mpd-who:not(.mpd-bare) .mpd-pic:after{content:none}.mpd-head:not(.mpd-bare)>div{max-width:calc(100% - 600px);padding-right:20px}.mpd-head:not(.mpd-bare) h1{font-size:clamp(2.3rem,3.6vw,3rem)}}
