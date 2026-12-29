@@ -98,7 +98,7 @@ const kc=f=>fi(f)<0?col.ink:col['f'+fi(f)],kg=f=>fi(f)<0?col.ink:col['g'+fi(f)],
 const model=(c,f,m,x,y,a,z=1)=>{const fine=z>.5;c.save();c.translate(x,y);c.rotate(a);if(Math.cos(a)<0)c.scale(1,-1);c.scale(z,z);c.lineJoin='round';c.lineWidth=4.2/z;c.strokeStyle=col.sea;c.stroke(PATHS[m][0][0]);for(const[p,t]of PATHS[m]){if(!fine&&t!=='b')continue;c.fillStyle=t==='l'?col.lite:kc(f);c.fill(p);if(t==='d'){c.fillStyle='rgba(0,0,0,.3)';c.fill(p)}}c.restore()};
 /* 투영과 바탕 */
 /* 관계를 볼 때는 카드 옆에 온 세계가 들어오도록 조금 더 물러날 수 있다 */
-const FLOOR=()=>globe?.8:side()?.68:1,TOP=60;
+const FLOOR=()=>globe?.8:nat?.55:side()?.68:1,TOP=60;
 const s0=()=>globe?Math.min(W,H)*.455:Math.max(W/5.47,H/3.05);
 const setProj=()=>{const s=s0()*view.k;proj=globe?G.geoOrthographic().rotate([-view.lon,-view.lat]).scale(s).translate([W/2-ox,H/2]).clipAngle(90):G.geoNaturalEarth1().rotate([-view.lon,0]).scale(s).translate([0,0]);
  if(!globe){const y=proj([view.lon,view.lat])[1];proj.translate([W/2-ox,H/2-y]).clipExtent([[-20,-20],[W+20,H+20]])}proj.precision(moving?0:.5)};
