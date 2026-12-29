@@ -360,7 +360,6 @@ html[data-theme=dark] .paper:is([data-mode=today],[data-mode=date]){--now:#eba38
 .paper[data-mode] .mp-menu-row>nav{gap:29px}
 .paper[data-mode] .mp-menu-row>nav button{font-size:.94rem;font-weight:400;min-width:0;padding-inline:0}
 }
-@media (min-width:1024px){.paper[data-mode] .mp-sections .mp-section-line{bottom:auto;top:11px}}
 @media (min-width:1024px){.paper[data-mode] .mp-sections button{font-size:.94rem;font-weight:430;letter-spacing:-.01em}.paper[data-mode] .mp-sections button[aria-current]{font-weight:700}}
 @media (min-width:1024px){
 .paper:is([data-mode=today],[data-mode=date]) .mp-grand-front .mp-front-main .mp-top-story:has(.mp-top-title){justify-content:center}
