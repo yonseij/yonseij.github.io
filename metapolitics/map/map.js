@@ -94,7 +94,7 @@ root.className='mpg';root.innerHTML=HTML;
 const $=s=>root.querySelector(s),stage=$('.mpg-stage'),[base,over]=root.querySelectorAll('canvas'),dots=$('.mpg-dots'),pick=$('.mpg-pick'),listEl=$('.mpg-list'),stamp=$('.mpg-stamp'),tipEl=$('.mpg-tip'),g0=base.getContext('2d'),g1=over.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);
 let W=0,H=0,col={},view=keep.view||{lon:150,lat:18,k:1},ox=0,globe=keep.globe,proj,P=[],used=[],taken=[],sel=null,nat=null,tie=null,hov=null,every=false,day=keep.day,moving=false,seen=true,dead=false,all=false,timer=0,raf=0,fl=0,q=0,settle=0;const off=keep.off,offK=keep.offK,ctl=new AbortController,sig={signal:ctl.signal};
 const paint=()=>{const c=getComputedStyle(root);for(const n of['sea','land','edge','korea','grat','lite','ink','gray','paper','r','o','b','g','here','f0','f1','f2','f3','f4','g0','g1','g2','g3','g4'])col[n]=c.getPropertyValue('--'+n).trim()};
-const kc=f=>fi(f)<0?col.ink:col['f'+fi(f)],kg=f=>fi(f)<0?col.ink:col['g'+fi(f)],wide=()=>innerWidth>700,side=()=>(sel||nat)&&wide()?158:0;
+const kc=f=>fi(f)<0?col.ink:col['f'+fi(f)],kg=f=>fi(f)<0?col.ink:col['g'+fi(f)],wide=()=>innerWidth>860,side=()=>(sel||nat)&&wide()?158:0;
 const model=(c,f,m,x,y,a,z=1)=>{const fine=z>.5;c.save();c.translate(x,y);c.rotate(a);if(Math.cos(a)<0)c.scale(1,-1);c.scale(z,z);c.lineJoin='round';c.lineWidth=4.2/z;c.strokeStyle=col.sea;c.stroke(PATHS[m][0][0]);for(const[p,t]of PATHS[m]){if(!fine&&t!=='b')continue;c.fillStyle=t==='l'?col.lite:kc(f);c.fill(p);if(t==='d'){c.fillStyle='rgba(0,0,0,.3)';c.fill(p)}}c.restore()};
 /* 투영과 바탕 */
 /* 관계를 볼 때는 카드 옆에 온 세계가 들어오도록 조금 더 물러날 수 있다 */
