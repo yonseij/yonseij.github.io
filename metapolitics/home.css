@@ -183,3 +183,16 @@ html[data-theme=dark] .mp-agenda time{color:var(--prism)}
 @media(min-width:1024px){.paper[data-mode=date] .mp-front:not(.mp-special-front):has(.mp-front-side>.row:nth-child(4)) .mp-front-main .feature>.cover .picture{aspect-ratio:1.4;height:auto;max-height:none;object-fit:cover}}
 @media(max-width:1023.98px){.paper .mp-front~.mp-agenda{margin:26px 0 6px}}
 @media(max-width:530px){.mp-agenda .mp-day{grid-template-columns:78px minmax(0,1fr)}.mp-follow-up{flex-wrap:wrap}.mp-follow-up span{flex:1}}
+
+/* 2026-12-29 삽화판 시안에서 고른 것 */
+.mpd-top .mpd-since{display:flex;align-items:center;flex-wrap:wrap;gap:0 14px}.mpd-top .mpd-now{margin-top:14px;font-size:1.06rem;line-height:1.66;color:var(--mp-sub);word-break:keep-all;text-wrap:pretty}
+.mpd-soon{display:flex;align-items:baseline;gap:16px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.mpd-soon time{flex:none;color:var(--now);font-weight:700;font-size:1.05rem;letter-spacing:-.02em;white-space:nowrap}.mpd-soon b{font-size:2.5rem;line-height:1;font-weight:720;letter-spacing:-.05em;margin:0 1px 0 0}.mpd-soon time b+b{margin-left:6px}.mpd-soon span{line-height:1.5;font-weight:600;word-break:keep-all}
+.mpd-line time small{display:block;margin-top:3px;font-size:.8rem;font-weight:400;color:var(--gray)}
+.mpd-kind{display:block;margin-bottom:4px;font-size:.8rem;font-weight:600;color:var(--prism)}
+.mpd-fix{display:block;width:100%;text-align:left}.mpd-fix .mpd-kind{color:var(--now)}.mpd-fix>span{display:block;font-size:1.02rem;line-height:1.6;font-weight:560;word-break:keep-all}.mpd-fix em{display:block;margin-top:5px;font-style:normal;font-size:.86rem;color:var(--gray)}
+.mp-cover-note{margin:8px 0 -2px;font-size:.78rem;line-height:1.5;color:var(--gray);word-break:keep-all}
+.mp-follow-up+.mp-thread{margin-top:10px;padding-top:10px}
+.mp-fixat{color:var(--prism)!important;font-weight:600}
+@media(min-width:1024px){.mpd-top{align-items:start!important}.mpd-top>div{padding-bottom:0!important}
+.paper[data-mode=today] .mp-front-side>.mp-side-big .entry{display:flex!important;flex-direction:column;gap:0}.mp-side-big .headline{display:contents}.mp-side-big .headline h2{order:1;width:100%}.paper .mp-side-big .entry .mp-front-thumb{order:2;width:100%;max-width:none;margin:10px 0 12px}.paper .story-card.row.mp-side-big .entry .mp-front-thumb .picture{width:100%;max-width:none;aspect-ratio:3/2}.mp-side-big .headline>p{order:3}.mp-side-big .headline .smallmeta{order:4;margin-top:9px}
+.paper[data-mode=today] .mp-front:not(.mp-special-front) .mp-front-side>.mp-side-big{flex:0 0 auto}}
