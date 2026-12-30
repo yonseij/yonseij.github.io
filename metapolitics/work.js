@@ -1,8 +1,8 @@
-/* 메뉴 창의 'AIM'(AI Meter, AI 일감 지수)을 누르면 카드가 뜬다. 사람이 온라인 프리랜서에게 맡기는 일감을 100으로 놓고 가장 앞선 AI가 끝낼 수 있는 몫이다.
+/* 메뉴 창의 'AWI'(AI Work Index, AI 일감 지수)를 누르면 카드가 뜬다. 사람이 온라인 프리랜서에게 맡기는 일감을 100으로 놓고 가장 앞선 AI가 끝낼 수 있는 몫이다.
    값은 지표 저장소가 매월 21일(잠정)과 말일(확정)에 적는 /indicators/work.json에서 읽는다. 이 파일을 지우고 index.html의 script 한 줄을 빼면 기능이 통째로 사라진다. */
 (function () {
   "use strict";
-  var d = document, busy = false, NAME = "AIM";
+  var d = document, busy = false, NAME = "AWI";
   var CSS = ".mp-work .mp-definition{padding-top:24px}.mp-work h2{margin:0 44px 0 0;font-size:1.06rem;font-weight:650;line-height:1.5;letter-spacing:.01em}.mp-work h2 span{margin-left:9px;color:var(--gray);font-size:.86rem;font-weight:400;letter-spacing:-.02em}" +
     ".mp-work-now{margin:20px 0 16px}.mp-work-now b{display:block;margin-left:-2px;font-size:3.1rem;font-weight:600;line-height:1.1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.mp-work-now small{display:block;margin-top:7px;color:var(--gray);font-size:.86rem;line-height:1.5}" +
     ".mp-work p{margin:0 0 6px;font-size:.98rem;line-height:1.68}.mp-work-graph{margin:20px 0 12px}.mp-work .mp-work-read{margin:0 0 4px;color:var(--gray);font-size:.8rem;line-height:1.5;font-variant-numeric:tabular-nums}.mp-work-read b{color:var(--ink);font-weight:600}" +
