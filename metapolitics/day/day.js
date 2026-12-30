@@ -71,6 +71,8 @@
     /* 날짜 곁 표식 */
     ".mp-day-mark{display:flex;align-items:center;justify-content:center;gap:5px;flex:none;width:34px;height:44px;margin:0 -8px;padding:0;position:relative;z-index:1;color:var(--gray);font-size:.875rem;letter-spacing:-.026em;white-space:nowrap}" +
     ".mp-day-mark i{all:unset;width:18px;height:18px;flex:none;background:var(--mp-day-badge) center/contain no-repeat}.mp-day-mark span{display:none}@media(max-width:767px){.mp-day-mark i{transform:translateX(-3px)}.mp-day-panel{left:calc(var(--gut) - 2px)!important;right:calc(var(--gut) - 2px)!important}}" +
+    /* 세로 휴대폰은 로고와 날짜 사이가 좁다. 표식을 줄여 가운데에 둔다 */
+    "@media(max-width:530px){.mp-day-mark i{width:15px;height:15px;transform:none}}" +
     /* 휴대폰 GLOBE에는 날짜가 없어 표식만 지구본에 달라붙는다. 날짜와 함께 숨긴다 */
     "@media(max-width:767px){.paper[data-mode=map] .mp-day-mark{display:none}}" +
     "@media(min-width:768px){.mp-day-mark{width:auto;min-width:34px;margin:0;padding:0 6px}.mp-day-mark span{display:inline}.mp-day-mark i{width:20px;height:20px}}" +
