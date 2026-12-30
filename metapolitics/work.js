@@ -1,9 +1,9 @@
-/* 메뉴 창의 'AI 일감 지수'를 누르면 카드가 뜬다. 사람이 온라인 프리랜서에게 맡기는 일감을 100으로 놓고 가장 앞선 AI가 끝낼 수 있는 몫이다.
+/* 메뉴 창의 'AIM'(AI Meter, AI 일감 지수)을 누르면 카드가 뜬다. 사람이 온라인 프리랜서에게 맡기는 일감을 100으로 놓고 가장 앞선 AI가 끝낼 수 있는 몫이다.
    값은 지표 저장소가 매월 21일(잠정)과 말일(확정)에 적는 /indicators/work.json에서 읽는다. 이 파일을 지우고 index.html의 script 한 줄을 빼면 기능이 통째로 사라진다. */
 (function () {
   "use strict";
-  var d = document, busy = false, NAME = "AI 일감 지수";
-  var CSS = ".mp-work .mp-definition{padding-top:24px}.mp-work h2{margin:0 44px 0 0;font-size:.92rem;font-weight:600;line-height:1.5;letter-spacing:-.02em}.mp-work h2 span{margin-left:8px;color:var(--gray);font-weight:400}" +
+  var d = document, busy = false, NAME = "AIM";
+  var CSS = ".mp-work .mp-definition{padding-top:24px}.mp-work h2{margin:0 44px 0 0;font-size:1.06rem;font-weight:650;line-height:1.5;letter-spacing:.01em}.mp-work h2 span{margin-left:9px;color:var(--gray);font-size:.86rem;font-weight:400;letter-spacing:-.02em}" +
     ".mp-work-now{margin:20px 0 16px}.mp-work-now b{display:block;margin-left:-2px;font-size:3.1rem;font-weight:600;line-height:1.1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.mp-work-now small{display:block;margin-top:7px;color:var(--gray);font-size:.86rem;line-height:1.5}" +
     ".mp-work p{margin:0 0 6px;font-size:.98rem;line-height:1.68}.mp-work-graph{margin:20px 0 12px}.mp-work .mp-work-read{margin:0 0 4px;color:var(--gray);font-size:.8rem;line-height:1.5;font-variant-numeric:tabular-nums}.mp-work-read b{color:var(--ink);font-weight:600}" +
     ".mp-work-graph svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}.mp-work-graph text{font-size:11.5px;fill:var(--gray);font-variant-numeric:tabular-nums;letter-spacing:-.01em}" +
@@ -17,7 +17,7 @@
     var box = d.createElement("dialog");
     box.className = "mp-explain mp-work";
     box.setAttribute("aria-labelledby", "mp-work-name");
-    box.innerHTML = '<div class="mp-definition"><h2 id="mp-work-name">' + NAME + "<span>실험 지표</span></h2>" +
+    box.innerHTML = '<div class="mp-definition"><h2 id="mp-work-name">' + NAME + "<span>AI 일감 지수 · 실험 지표</span></h2>" +
       '<button type="button" aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
       '<div class="mp-work-now"><b>' + pt(x.v) + "</b><small>" + lo + "~" + hi + " 사이로 추정</small></div>" +
       "<p>사람이 온라인 프리랜서에게 맡기는 일감이 100이라면, 지금 가장 앞선 AI가 의뢰인이 받아 줄 만한 수준으로 끝낼 수 있는 몫입니다." + (ago ? " 1년 전에는 " + (ago[1] < 1 ? "1도 되지 않았습니다." : pt(ago[1]) + SO(Math.round(ago[1]))) : "") + "</p>" +
@@ -38,7 +38,7 @@
       if (W < 100) return;
       X = function (i) { return 1 + (R - 8) * i / last; }; Y = function (v) { return B - (B - T) * v / top; };
       for (var g = 0; g <= top; g += step) s += '<line x1="0" x2="' + R + '" y1="' + Y(g).toFixed(1) + '" y2="' + Y(g).toFixed(1) + '" stroke="var(--line)"/><text x="' + W + '" y="' + (Y(g) + 4).toFixed(1) + '" text-anchor="end">' + g + "</text>";
-      h.forEach(function (p, i) { if (/-01$/.test(p[0]) && (last < 80 || i % 24 < 12)) s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="' + (i ? "middle" : "start") + '">' + p[0].slice(0, 4) + "</text>"; });
+      h.forEach(function (p, i) { if (/-01$/.test(p[0]) && (last < 80 || i % 24 < 12)) s += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="' + (X(i) > 18 ? "middle" : "start") + '">' + p[0].slice(0, 4) + "</text>"; });
       s += '<polyline fill="none" stroke="var(--red)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="' + h.map(function (p, i) { return X(i).toFixed(1) + "," + Y(p[1]).toFixed(1); }).join(" ") + '"/><line class="v" y1="' + T + '" y2="' + B + '" stroke="var(--gray)" visibility="hidden"/><circle r="4.5" fill="var(--red)" stroke="var(--paper)" stroke-width="2"/>';
       put.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" height="' + H + '" role="img" aria-label="' + ym(h[0][0]) + " " + pt(h[0][1]) + "에서 " + ym(h[last][0]) + " " + pt(h[last][1]) + '까지의 AI 일감 지수">' + s + "</svg>";
       mark(at);
@@ -66,7 +66,7 @@
       var shut = d.querySelector("#root .sheet.is-menu .shead button");
       if (shut) shut.click();
       show(x);
-    }).catch(function () { if (b.firstChild) b.firstChild.nodeValue = NAME + "를 불러오지 못했습니다"; }).then(function () { busy = false; });
+    }).catch(function () { if (b.firstChild) b.firstChild.nodeValue = NAME + " 값을 불러오지 못했습니다"; }).then(function () { busy = false; });
   }
   /* 메뉴 창의 INDEX 뒤(소개 앞)에 둔다. 메뉴를 열 때마다 새로 그려지므로 그때마다 넣는다 */
   function menu() {
@@ -75,7 +75,7 @@
     var go = [].filter.call(box.querySelectorAll(".mp-menu-go"), function (e) { return e.tagName === "BUTTON"; })[0];
     if (!go) return;
     var b = d.createElement("button"), v = go.querySelector("svg");
-    b.type = "button"; b.className = "mp-menu-go mp-work-go"; b.textContent = NAME;
+    b.type = "button"; b.className = "mp-menu-go mp-work-go"; b.textContent = NAME; b.setAttribute("aria-label", NAME + ", AI 일감 지수");
     if (v) b.appendChild(v.cloneNode(true));
     b.addEventListener("click", function () { load(b); });
     go.before(b);
