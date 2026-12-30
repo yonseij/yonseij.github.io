@@ -167,7 +167,9 @@ html.desk-view body{margin:0;padding:0}
 .ed-long{display:none}
 #desk main>nav button{padding-inline:6px}
 @media(min-width:620px){.ed-long{display:inline}.ed-short{display:none}#desk main>nav button{padding-inline:9px}}
-.ed-chart{display:block;width:100%;height:auto;margin:18px 0 26px;color:var(--ink);font-family:var(--mp);fill:currentColor;letter-spacing:-.02em}
+/* 조직도 글꼴. 바깥 서버에서 프리탠다드를 받지 못해도 같은 모양으로 보이게 쓰는 글자만 담았다. 없는 글자는 --mp로 이어진다. */
+@font-face{font-family:"MP Chart";src:url(fonts/PretendardChart.woff2) format("woff2");font-weight:45 920;font-display:block}
+.ed-chart{display:block;width:100%;height:auto;margin:18px 0 26px;color:var(--ink);font-family:"MP Chart",var(--mp);fill:currentColor;letter-spacing:-.02em}
 .ed-chart :is(.line,.dash,.thin,.node){fill:none;stroke:currentColor;stroke-width:1.2}
 .ed-chart .dash{stroke-dasharray:4 3}
 .ed-chart .thin{stroke-width:.6}
