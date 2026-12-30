@@ -3,6 +3,8 @@
 .mpg{--sea:#f2f6f8;--land:#dce4e9;--edge:#f2f6f8;--korea:#bfcdd6;--grat:#e6edf1;--f0:#3a82c4;--f1:#a5321f;--f2:#5a3a90;--f3:#b07f1a;--f4:#078064;--g0:#3a9be8;--g1:#e2543a;--g2:#8a5fd0;--g3:#e09c12;--g4:#0aa883;--lite:#fff;--alert:#b73025;--mix:#4c6072;--here:#a3b6c4;--route:#bccad4;--war:#c2281f;--r:#a5321f;--o:#c8741a;--b:#2f74b5;--g:#2e8b62;color:var(--ink);font-family:var(--mp);letter-spacing:-.01em;word-break:keep-all;isolation:isolate}
 html[data-theme=dark] .mpg{--sea:#16212b;--land:#2a3844;--edge:#16212b;--korea:#40535f;--grat:#1c2934;--f0:#5da3df;--f1:#d5553d;--f2:#9477d3;--f3:#bf8f28;--f4:#189a7a;--g0:#c4e4ff;--g1:#ffc2ac;--g2:#ddcfff;--g3:#ffe3a0;--g4:#a8f0dc;--lite:#f3f0e8;--alert:#e5695c;--mix:#6d8294;--here:#7a93a6;--route:#3b4d5b;--war:#f0604c;--r:#d64a48;--o:#bf922a;--b:#4a90d8;--g:#23a07c}
 .paper[data-mode=map]>main{max-width:1200px!important;padding-bottom:0}
+/* PC에서 국가 카드가 열릴 때 지도 안만 다시 그린다. 카드 그림자까지 여유를 둔다. */
+@media(min-width:861px){.mpg{contain:paint;overflow-clip-margin:40px;will-change:transform}}
 .mpg *{box-sizing:border-box;min-width:0}.mpg button{font:inherit;color:inherit;letter-spacing:inherit;text-align:center;cursor:pointer;border:0;background:none;border-radius:0;padding:0}.mpg :is(h3,h4,p){margin:0}
 .mpg :focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:2px}
 .mpg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
