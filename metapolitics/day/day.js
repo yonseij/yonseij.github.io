@@ -71,8 +71,8 @@
     /* 날짜 곁 표식 */
     ".mp-day-mark{display:flex;align-items:center;justify-content:center;gap:5px;flex:none;width:34px;height:44px;margin:0 -8px;padding:0;position:relative;z-index:1;color:var(--gray);font-size:.875rem;letter-spacing:-.026em;white-space:nowrap}" +
     ".mp-day-mark i{all:unset;width:18px;height:18px;flex:none;background:var(--mp-day-badge) center/contain no-repeat}.mp-day-mark span{display:none}@media(max-width:767px){.mp-day-panel{left:calc(var(--gut) - 2px)!important;right:calc(var(--gut) - 2px)!important}}" +
-    /* 휴대폰은 제호가 좁고 로고에 이미 그날 장식이 있다. 날짜 곁 표식은 숨긴다. 설명은 로고를 누르면 열린다 */
-    "@media(max-width:767px){.paper .mast .mp-day-mark{display:none}}" +
+    /* 휴대폰은 제호가 좁고 로고에 이미 그날 장식이 있다. 날짜 곁에 표식을 그리지 않고, 보이지 않는 단추를 로고 그림 위에 얹는다 */
+    "@media(max-width:767px){.paper .mast .mp-day-mark{position:absolute;top:50%;left:calc(var(--gut) - 8px);width:calc(min(9vw,36px) + 6px);height:48px;margin:-24px 0 0}.paper .mast .mp-day-mark *{display:none}}" +
     "@media(min-width:768px){.mp-day-mark{width:auto;min-width:34px;margin:0;padding:0 6px}.mp-day-mark span{display:inline}.mp-day-mark i{width:20px;height:20px}}" +
     "@media(min-width:1024px){.paper .mast .mp-day-mark{grid-area:1/1;justify-self:start;margin-left:calc(var(--mp-day-x,170px) + 8px)}}" +
     "@media(hover:hover){.mp-day-mark:hover{color:var(--ink)}}" +
@@ -111,14 +111,13 @@
     if (zoom) zoom.close();
     if (!panel) return;
     panel.remove(); panel = null;
-    if (mark) { mark.setAttribute("aria-expanded", "false"); if (back) (mark.offsetWidth ? mark : brand() || mark).focus(); }
+    if (mark) { mark.setAttribute("aria-expanded", "false"); if (back) mark.focus(); }
   }
   function clear() {
     close(); sel = null; shown = "";
     if (watch) watch.disconnect();
     if (sizer) sizer.disconnect();
     sized = null;
-    name();
     if (mark) { mark.remove(); mark = null; }
     delete html.dataset.mpDay; delete html.dataset.mpDayStill;
     art.textContent = "";
@@ -127,7 +126,7 @@
   function place() {
     if (!sel) return;
     var date = document.querySelector(".paper>.mast>.mp-issue-date");
-    if (!date) { close(); if (mark) mark.remove(); return name(); }
+    if (!date) { close(); if (mark) mark.remove(); return; }
     if (!mark) {
       mark = el("button", "mp-day-mark"); mark.type = "button";
       mark.append(el("i"), el("span", "", sel.label));
@@ -137,19 +136,14 @@
     }
     if (mark.nextElementSibling !== date && !(panel && mark.nextElementSibling === panel)) date.before(mark);
     if (sizer && sized !== date) { sizer.disconnect(); sizer.observe(sized = date); }
-    name(sel.label + ", 기념일 설명");
   }
-  /* 기념일에는 제호의 로고가 새로고침 대신 설명을 여닫는다. 기사 화면의 작은 로고는 그대로 홈으로 간다 */
-  function brand() { return document.querySelector(".paper>.mast>.brand"); }
-  function name(label) {
-    var b = label ? brand() : document.querySelector(".brand[data-mp-day-name]");
-    if (!b || label && b.getAttribute("aria-label") === label) return;
-    if (label) { if (!b.dataset.mpDayName) b.dataset.mpDayName = b.getAttribute("aria-label"); b.setAttribute("aria-label", label); }
-    else { b.setAttribute("aria-label", b.dataset.mpDayName); delete b.dataset.mpDayName; }
+  /* 기념일에는 로고 그림이 설명을 여닫는다. 그 옆의 MetaPolitics 글자는 평소대로 새로고침과 홈이다. 그림은 제호 폭의 왼쪽 18%다 */
+  function onLogo(e) {
+    var b = sel && mark && mark.isConnected && document.querySelector(".paper>.mast>.brand"), r = b && b.contains(e.target) && b.getBoundingClientRect();
+    return !!r && e.clientX > 0 && e.clientX < r.left + r.width * .18;
   }
   document.addEventListener("click", function (e) {
-    var b = brand();
-    if (!sel || !b || !b.contains(e.target) || !mark || !mark.isConnected) return;
+    if (!onLogo(e)) return;
     e.preventDefault(); e.stopImmediatePropagation();
     panel ? close(true) : open();
   }, true);
@@ -284,6 +278,6 @@
   ["hashchange", "popstate", "mp-navigate", "pageshow", "mp-fresh"].forEach(function (n) { root.addEventListener(n, function () { if (n !== "mp-fresh" && n !== "pageshow") close(); run(); }); });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) run(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && panel && !zoom) close(true); });
-  document.addEventListener("pointerdown", function (e) { if (panel && !zoom && !panel.contains(e.target) && !mark.contains(e.target) && !(brand() && brand().contains(e.target))) close(); });
+  document.addEventListener("pointerdown", function (e) { if (panel && !zoom && !panel.contains(e.target) && !mark.contains(e.target) && !onLogo(e)) close(); });
   run();
 })(typeof window === "undefined" ? globalThis : window);
