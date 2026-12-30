@@ -204,7 +204,12 @@ html[data-theme=dark] .paper:is([data-mode=today],[data-mode=date]){--now:#eba38
 .paper:is([data-mode=today],[data-mode=date]) .story-card .kicker,.paper:is([data-mode=today],[data-mode=date]) .story-card .kicker span{font-weight:650;color:var(--red)}
 .paper:is([data-mode=today],[data-mode=date]) .story-card .kicker i{width:auto;height:auto;background:none;color:inherit;font-style:normal}
 .paper:is([data-mode=today],[data-mode=date]) .story-card .kicker i:before{content:"/"}
-.paper:is([data-mode=today],[data-mode=date]) .mp-top-story .kicker,.paper:is([data-mode=today],[data-mode=date]) .mp-top-story .kicker span{color:var(--now)!important}
+/* 톱의 꼭지와 별표는 중요도를 따른다: 5·6 빨강, 4 빨강과 남색의 중간, 3 이하는 다른 기사와 같은 색 */
+.paper[data-mode] .mp-top-story{--top:var(--red)}
+.paper[data-mode] .mp-top-story.rank-4{--top:#7d4a58}
+html[data-theme=dark] .paper[data-mode] .mp-top-story.rank-4{--top:#d3a9b4}
+.paper[data-mode] .mp-top-story:is(.rank-5,.rank-6){--top:var(--alert)}
+.paper:is([data-mode=today],[data-mode=date]) .mp-top-story .kicker,.paper:is([data-mode=today],[data-mode=date]) .mp-top-story .kicker span{color:var(--top)!important}
 .paper:is([data-mode=today],[data-mode=date]) .mp-wire-grid .kicker{color:var(--mp-sub)}
 .paper:is([data-mode=today],[data-mode=date]) .mp-front-main .mp-top-story:has(.mp-top-title) .rowmeta{margin:0 0 2px}
 .paper:is([data-mode=today],[data-mode=date]) .mp-top-story .mp-top-title{display:block;padding:0;margin:0 0 16px}
@@ -402,7 +407,7 @@ html[data-theme=dark] .paper:is([data-mode=today],[data-mode=date]){--now:#eba38
 .paper[data-mode] .story-card .smallmeta>.rating+*:before{content:none!important}
 .paper[data-mode] .story-card .rowmeta .rating{display:block!important;flex:none;margin:0;padding:0;color:var(--red);font-size:.75rem;line-height:1;letter-spacing:.09em;white-space:nowrap}
 .paper[data-mode] .story-card .rowmeta .rating>span{font-size:inherit;letter-spacing:inherit;color:inherit}
-.paper[data-mode] .mp-top-story .rowmeta .rating{font-size:.875rem;color:var(--now)}
+.paper[data-mode] .mp-top-story .rowmeta .rating{font-size:.875rem;color:var(--top)}
 .paper[data-mode] .story-card .rowmeta .rating.urgent{color:var(--alert)}
 .paper[data-mode] .mp-grand-front .mp-top-story .rowmeta{gap:16px}
 .paper[data-mode=latest]{--now:#8a3326}
