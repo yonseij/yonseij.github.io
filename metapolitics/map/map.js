@@ -2,7 +2,7 @@
    - 기사: data/<날짜>.json에서 최근 이레 치를 읽는다. 자리와 갈래는 기사의 place 칸({field,name,at:"위도,경도"}), 이동은 moves 칸.
      place가 없는 옛 기사는 map/old.json, 그것도 없으면 본문 지도(visuals의 map)의 첫 자리를 쓴다. 자리가 없으면 올리지 않는다.
    - 기사와 따로 고치는 것: map/live.json {at, moves, beyond}. 편집국 도구 desk.mjs의 map 명령이 desk/watch에 적고 gate가 이 파일로 내보낸다. 손으로 고치지 않는다.
-   - 나라 사이의 관계는 두 곳에서 온다. map/ties.json은 기사에 붙은 ties 칸을 편집국 도구의 gate가 접어 넣은 것이고, map/base.json의 ties는 기사가 없어도 늘 두는 구조다. 같은 두 나라의 같은 유형이면 기사 쪽을 쓴다.
+   - 나라 사이의 관계는 두 곳에서 온다. map/ties.json은 기사에 붙은 ties 칸을 편집국 도구의 gate가 접어 넣은 것이고, map/base.json의 ties는 기사가 없어도 늘 두는 구조다. 같은 두 나라의 같은 유형이면 기사 쪽을 쓰되 무게(w)는 둘 중 큰 것으로 한다.
      끝난 관계는 end가 적혀 내려가고, 현안은 90일, 오래된 구조는 1년 동안 다시 확인하지 못하면 화면에서 내려간다.
    - map/base.json {at, routes, chokes, marks, nations, blocs, ties}: 늘 깔아 두는 교역로와 길목, 봉쇄선 같은 선, 나라별 전략 요소. 호외 감시가 하나씩 다시 확인해 map 명령의 base로 고치고, 다른 차례가 대조하면 gate가 이 파일에 접어 넣는다. 무엇을 왜 고쳤는지는 make/globe-log.json에 남는다. 항로와 길목을 새로 긋는 일은 대화에서 한다.
    - 끄는 동안에는 모든 것을 땅에 붙여 둔다. 묶음, 모형 자리, 이름표 자리는 손을 뗀 뒤에만 새로 정한다(moving). 끌 때 튀는 것을 막는 약속이니 그리는 함수 안에서 자리를 고르지 않는다.
@@ -72,7 +72,7 @@ const build=()=>{const from=back(today(),6),on=new Map,mv=new Map;
  /* 넣고 빼는 기준은 며칠이 지났는지가 아니라 아직 사실인지다. 이어지는 이동은 끝났다고 확인될 때까지(길어도 8주), 한 번으로 끝난 이동은 이레 둔다. 한 화면에 열 개를 넘으면 이어지는 것, 갓 벌어진 타격, 새로 확인한 것 차례로 남긴다 */
  const first_=m=>m.live?0:m.hit&&m.asof>=back(today(),1)?1:2;S.mv=[...mv.values()].filter(m=>m.asof>=(m.live?back(today(),55):from)&&!m.off).sort((a,b)=>first_(a)-first_(b)||b.asof.localeCompare(a.asof)).slice(0,10).map(m=>({...m,mv:1,f:m.field,d:m.asof,...road(m)}));
  S.zones=(live.zones||[]).filter(z=>z.asof>=back(today(),z.field==='군사'?60:21)&&!z.off).map(z=>({...z,zn:1,f:z.field,d:z.asof,top:Math.max(...z.parts.map(p=>p.level)),parts:z.parts.map(p=>({...p}))})).sort((a,b)=>b.top-a.top||b.asof.localeCompare(a.asof));
- const pair=t=>[t.a,t.b].sort().join()+t.kind,have=new Set(bonds.map(pair));S.ties=[...bonds,...(base_.ties||[]).filter(t=>!have.has(pair(t))).map(t=>({span:'구조',way:0,...t,id:t.a+'-'+t.b+'-'+t.kind,asof:t.asof||base_.at}))].filter(t=>KINDS[t.kind]&&!t.end&&t.asof>=back(today(),t.span==='현안'?90:365)).sort((x,y)=>(y.w||0)-(x.w||0)||y.asof.localeCompare(x.asof));
+ const pair=t=>[t.a,t.b].sort().join()+t.kind,have=new Set(bonds.map(pair));const heavy=new Map((base_.ties||[]).map(t=>[pair(t),t.w||0]));S.ties=[...bonds.map(t=>heavy.get(pair(t))>(t.w||0)?{...t,w:heavy.get(pair(t))}:t),...(base_.ties||[]).filter(t=>!have.has(pair(t))).map(t=>({span:'구조',way:0,...t,id:t.a+'-'+t.b+'-'+t.kind,asof:t.asof||base_.at}))].filter(t=>KINDS[t.kind]&&!t.end&&t.asof>=back(today(),t.span==='현안'?90:365)).sort((x,y)=>(y.w||0)-(x.w||0)||y.asof.localeCompare(x.asof));
  S.rt=(base_.routes||[]).map(r=>({rt:1,f:'',...r,...(p=>({pts:p,c1:cum(p)}))(dense(round(r.path)))}));S.ck=(base_.chokes||[]).map(c=>({ck:1,f:'',...c}));S.mk=(base_.marks||[]).map(m=>({...m,...(p=>({pts:p,c1:cum(p)}))(dense(m.path))}));
  S.at=[...[...days.values()].flatMap(({x})=>[x.issue?.updated,x.wire?.updated])].filter(Boolean).sort().at(-1);
  const keys=[...S.on.map(r=>r.u),...S.ext.map(r=>r.u),...S.mv.map(m=>m.id+m.asof+JSON.stringify(m.path||m.spot))];let fresh=[];
@@ -225,9 +225,12 @@ const drawMoves=(c,now)=>{const px=s0()*view.k,far=view.k<1.9,z=(far?(W<600?.58:
   if(!moving){const busy=(X,Y)=>used.some(b=>Math.abs(b[0]-X)<(b[2]+w)/2+5&&Math.abs(b[1]-Y)<16)||P.some(p=>Math.abs(p.x-X)<w/2+14&&Math.abs(p.y-Y)<19)||tk.some(t=>t[0]!==m&&Math.abs(t[1]-X)<w/2+16&&Math.abs(t[2]-Y)<17)||X-w/2<8||X+w/2>W-8||Y<58||Y>H-50;a.l=sel!==m&&(left<=0||pickd)?-1:[a.l??0,0,1,2,3].find(i=>V[i]&&!busy(x+V[i][0],y+V[i][1]))??-1}
   if(!(a.l>=0))continue;left--;const v=V[a.l];used.push([x+v[0],y+v[1],w]);word(c,m.name,x+v[0]-w/2,y+v[1],12,col.ink,600)}};
 /* 나라 사이의 관계. 상대 나라마다 하나로 묶고, 처음에는 가장 무거운 관계 하나만 긋는다. 상대를 고르면 그 나라와의 관계를 모두 긋는다 */
+/* 무게가 같을 때 앞에 세우는 차례. 가나다순이면 일본이 리비아 뒤로 밀린다. 여기 없는 나라는 그 뒤에 가나다순으로 온다 */
+const HEFT='미국 중국 러시아 일본 인도 독일 영국 프랑스 한국 우크라이나 북한 이란 이스라엘 사우디아라비아 튀르키예 대만 파키스탄 브라질 캐나다 호주 이탈리아 폴란드 인도네시아 이집트 아랍에미리트 멕시코 스페인 베트남 남아프리카공화국 필리핀'.split(' '),heft=n=>{const i=HEFT.indexOf(n);return i<0?99:i};
 const seat=n=>SEAT[n]||geo.names.find(f=>f.n===n)?.c,mine=n=>S.ties.filter(t=>t.a===n||t.b===n),yours=t=>t.a===nat?t.b:t.a,CAP=()=>W<600?6:8;
-const all_=()=>{const by={};for(const t of mine(nat))if(!offK[t.kind])(by[yours(t)]??=[]).push(t);return Object.entries(by).map(([n,l])=>({n,l:l.sort((x,y)=>(y.w||0)-(x.w||0)||(y.span==='구조')-(x.span==='구조')||KS.indexOf(x.kind)-KS.indexOf(y.kind))})).sort((x,y)=>(y.l[0].w||0)-(x.l[0].w||0)||y.l.length-x.l.length||x.n.localeCompare(y.n,'ko'))};
-const mates=()=>{const l=all_();return every?l:l.slice(0,Math.max(CAP(),mate?l.findIndex(m=>m.n===mate)+1:0))};
+const all_=()=>{const by={};for(const t of mine(nat))if(!offK[t.kind])(by[yours(t)]??=[]).push(t);return Object.entries(by).map(([n,l])=>({n,l:l.sort((x,y)=>(y.w||0)-(x.w||0)||(y.span==='구조')-(x.span==='구조')||KS.indexOf(x.kind)-KS.indexOf(y.kind))})).sort((x,y)=>(y.l[0].w||0)-(x.l[0].w||0)||y.l.length-x.l.length||heft(x.n)-heft(y.n)||x.n.localeCompare(y.n,'ko'))};
+/* 처음에 보이는 수는 그대로 두고, 한국과의 관계가 밀려나 있으면 마지막 자리에 넣는다. 고른 나라는 늘 보인다 */
+const mates=()=>{const l=all_();if(every)return l;const p=l.slice(0,CAP()),k=l.find(m=>m.n==='한국'),c=mate&&l.find(m=>m.n===mate);if(k&&!p.includes(k))p[p.length-1]=k;if(c&&!p.includes(c))p.push(c);return p};
 const info=()=>base_.nations?.[nat]||{},blocs_={},feats=()=>[...(info().blocs||[]).map(b=>blocs_[b]??=({id:'b:'+b,name:b,bloc:b,text:`${base_.size?.[b]||base_.blocs[b].length}개국이 함께합니다. 지도에 옅게 칠했습니다.`})),...(info().items||[])];
 const geoOf=f=>{if(f.choke){const k=S.ck.find(k=>k.id===f.choke);return k?[k.at]:[]}if(f.route)return S.rt.find(r=>r.id===f.route)?.pts||[];return f.at?[f.at]:f._p??=f.path?dense(round(f.path)):[]};
 /* 기사 제목에서 나라 이름을 찾을 때 다른 이름 속에 든 것은 빼고 본다. 소말리아의 말리, 인도네시아와 인도주의의 인도 */
