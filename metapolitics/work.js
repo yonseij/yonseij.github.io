@@ -93,5 +93,7 @@
     b.addEventListener("click", function () { load(b); });
     go.before(b);
   }
-  new MutationObserver(menu).observe(d.getElementById("root"), { childList: true, subtree: true }); menu();
+  /* 저장된 파일로 바로 돌면 아직 본문이 없을 수 있다. 그때는 본문이 생긴 다음에 지켜본다 */
+  function start() { new MutationObserver(menu).observe(d.getElementById("root"), { childList: true, subtree: true }); menu(); }
+  d.getElementById("root") ? start() : d.addEventListener("DOMContentLoaded", start);
 })();

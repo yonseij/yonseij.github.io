@@ -52,3 +52,28 @@
 .mp-pdf-page .mp-refs .mp-cite-chart p{margin:0 0 2px!important;font-size:12.4px!important;line-height:1.5!important}
 .mp-pdf-page .mp-refs .mp-cite-chart a{display:block!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;font-size:12.4px!important;line-height:1.5!important;text-decoration:none!important}
 .mp-pdf-page .story :is(.mp-body-photo,.story-art) .mp-credit{margin-left:5px!important;padding-left:0!important}
+/* 인물 글(PROFILE). 바탕은 profile/app.css다 */
+.mp-pdf-head .mp-pdf-brand{display:flex;align-items:flex-end;gap:9px}
+.mp-pdf-head .mp-pdf-brand b{color:var(--blue);font-size:21px;font-weight:700;line-height:1.18;letter-spacing:.02em}
+.mp-pdf-who .hero{display:grid!important;grid-template-columns:minmax(0,1fr) 216px!important;gap:36px!important;align-items:center!important;max-width:none!important;margin:0 0 28px!important;padding:0 0 26px!important;border:0!important;border-bottom:1px solid #171b22!important}
+.mp-pdf-who .hero>.frame{order:2;width:216px!important;margin:0!important;outline:0!important}
+.mp-pdf-who .hero .frame img{display:block;width:100%!important;height:100%!important;object-fit:cover!important}
+.mp-pdf-page .mp-pdf-who .hero h1{font-size:38px!important;line-height:1.22!important;margin:6px 0 12px!important;padding:0!important}
+.mp-pdf-who .hero .who{font-size:15px!important}
+.mp-pdf-who .hero .deck{margin:0!important;font-size:16.5px!important;line-height:1.65!important}
+.mp-pdf-who .hero small{margin-top:12px!important;font-size:12.8px!important}
+.mp-pdf-who .copy>figure{margin:28px 0!important}
+.mp-pdf-who .photo img{display:block;width:auto!important;max-width:100%!important;height:auto!important;max-height:430px!important;aspect-ratio:auto!important;margin:0 auto!important}
+.mp-pdf-who figcaption{font-size:12.8px!important;line-height:1.55!important;margin-top:9px!important}
+.mp-pdf-who .copy a,.mp-pdf-who .mp-pdf-src a{text-decoration:none!important}
+.mp-pdf-who .k1 span{border:1px solid var(--blue)!important}
+.mp-pdf-page .mp-pdf-who.story .copy>p.fine{font-size:12.8px!important;line-height:1.6!important;color:#66707b!important}
+.mp-pdf-who .copy>ol.pred{margin:0 0 14px!important}
+.mp-pdf-who :is(.mp-pdf-life,.mp-pdf-src){margin:30px 0 0!important;padding:16px 0 0!important;border:0!important;border-top:1px solid #171b22!important}
+.mp-pdf-who :is(.mp-pdf-life,.mp-pdf-src) h2{font-size:16px!important;font-weight:700!important;line-height:1.5!important;margin:0 0 8px!important}
+.mp-pdf-who .mp-pdf-src summary span{display:none!important}
+.mp-pdf-who .tl div{padding:6px 0!important;font-size:14px!important;line-height:1.55!important}
+.mp-pdf-who .src{display:grid!important;grid-template-columns:1fr 1fr;gap:7px 26px;margin:0!important;padding:0!important;list-style:none!important;font-size:12.8px!important;line-height:1.5!important;overflow-wrap:anywhere}
+.mp-pdf-who .src li{list-style:none!important}
+.mp-pdf-who .src .mp-pdf-host{color:var(--blue)!important}
+.mp-pdf-who .copy>p{text-align:justify!important;text-justify:inter-character;word-break:normal!important;line-break:strict}

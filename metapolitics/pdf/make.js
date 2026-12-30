@@ -3,6 +3,7 @@
    2. 틀 안에서 단추와 메뉴를 걷어내고 print.css를 입힌 다음, 글자와 선과 그림의 자리를 잰다.
    3. A4에 쪽을 나눈다(plan). 그림과 표는 쪼개지 않고, 자리가 모자라면 다음 쪽 맨 위로 보내고 글을 먼저 채운다.
    4. 잰 자리에 글자는 글자로, 도표는 선으로 옮긴다. 화면을 찍은 그림이 아니라서 인쇄해도 또렷하고 글을 찾거나 복사할 수 있다.
+   인물 글(PROFILE)도 여기서 짓는다. 손질(person)만 다르고 재기, 쪽 나누기, 옮기기는 같다.
    새 시각자료가 생겨도 HTML이나 SVG로 그려져 있으면 고칠 것이 없다. */
 (function () {
   "use strict";
@@ -12,6 +13,7 @@
   var FACES = [400, 500, 600, 700];
   var face = function (w) { w = +w || 400; return w < 450 ? 400 : w < 560 ? 500 : w < 650 ? 600 : 700; };
   var wait = function (ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); };
+  var WHO = /^\/profile\/(?!index)[\w-]+(\.html)?$/.test(location.pathname);   // 인물 글
   var libs = null, fonts = null;
 
   function script(name) {
@@ -33,10 +35,11 @@
     var f = document.createElement("iframe");
     f.name = "mp-pdf"; f.title = "PDF 준비"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true");
     f.style.cssText = "position:fixed;left:0;top:0;width:900px;height:1200px;border:0;opacity:0;pointer-events:none;z-index:-1";
-    f.src = location.pathname + "?pdf#" + route;
+    f.src = location.pathname + "?pdf" + (WHO ? "" : "#" + route);
     document.body.appendChild(f);
     var t0 = Date.now(), ready = function () {
-      var d = f.contentDocument, a = d && d.querySelector("article.story");
+      var d = f.contentDocument, a = d && d.querySelector(WHO ? "article#text" : "article.story");
+      if (WHO && a && d.querySelector(".hero h1") && d.getElementById("source")) return a;
       if (a && a.querySelector(".copy") && a.querySelector("h1") && f.contentWindow.location.hash === "#" + route && (!power || a.querySelector(".mp-power svg") || Date.now() - t0 > 12e3)) return a;
       if (Date.now() - t0 > 25e3) throw Error("기사를 띄우지 못했다");
       return wait(120).then(ready);
@@ -46,8 +49,21 @@
 
   /* ── 2. 인쇄용으로 손질한다 ── */
   function kst(iso) { var d = new Date(Date.parse(iso) + 324e5), p = function (n) { return String(n).padStart(2, "0"); }; return { day: d.getUTCFullYear() + ". " + (d.getUTCMonth() + 1) + ". " + d.getUTCDate() + ".", at: p(d.getUTCHours()) + ":" + p(d.getUTCMinutes()) }; }
+  /* 인물 글을 기사와 같은 뼈대(머리, .copy, 뒤에 붙는 자료)로 옮겨 담는다. 다른 글로 건너가는 카드는 뺀다 */
+  function person(d, el) {
+    var a = el("article", "story mp-pdf-who"), hero = d.querySelector(".hero").cloneNode(true), text = d.getElementById("text").cloneNode(true), copy = el("div", "copy"), life = text.querySelector("#life"), src = text.querySelector("#source");
+    hero.querySelectorAll(".mini,button").forEach(function (n) { n.remove(); });
+    hero.querySelectorAll("small").forEach(function (n) { n.textContent = n.textContent.split("·").map(function (x) { return x.trim(); }).filter(function (x) { return !/^읽는 데|기준$/.test(x); }).join(" · "); });
+    text.querySelectorAll("a.ref,button").forEach(function (n) { n.remove(); });
+    text.querySelectorAll("details").forEach(function (n) { n.open = true; });
+    src.querySelectorAll("li a[href^=http]").forEach(function (n) { n.after(" "); n.parentNode.append(" · ", el("span", "mp-pdf-host", n.hostname.replace(/^www\./, ""))); });
+    life.className = "mp-pdf-life"; src.className = "mp-pdf-src"; life.remove(); src.remove();
+    while (text.firstChild) copy.append(text.firstChild);
+    a.append(hero, copy, life, src); return a;
+  }
   function dress(f, faces, info) {
     var w = f.contentWindow, d = w.document, el = function (t, c, x) { var n = d.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; };
+    if (WHO) { info.right = "© " + info.date.slice(0, 4) + " MetaPolitics · 무단 전재·복제·배포·방송·전송 금지"; return finish(f, faces, info, person(d, el), d.getElementById("text"), el); }
     var live = d.querySelector("article.story"), old = live.querySelector(".mp-power"), a = live.cloneNode(true);
     /* 권력지도는 단추로 바꿔 보던 두 상태를 나란히 싣는다 */
     var pow = a.querySelector(".mp-power");
@@ -88,8 +104,13 @@
     }
     /* 저작권 표시는 쪽마다 발에 적는다. 끝에 두면 그 한 줄 때문에 빈 쪽이 하나 더 생긴다 */
     var note = a.querySelector(".mp-rights-note"); if (note) { info.right = [].map.call(note.children, function (n) { return n.textContent.trim(); }).join(" · "); note.remove(); }
+    return finish(f, faces, info, a, live, el);
+  }
+  function finish(f, faces, info, a, live, el) {
+    var w = f.contentWindow, d = w.document;
     /* 첫 쪽 머리 */
     var head = el("header", "mp-pdf-head"), logo = el("img"); logo.src = new URL("../brand/metapolitics-c.svg", BASE).href; logo.alt = "MetaPolitics"; logo.width = 206; logo.height = 31;
+    if (WHO) { var name = el("span", "mp-pdf-brand"); name.append(logo, el("b", "", "PROFILE")); logo = name; }
     head.append(logo, el("span", "", info.day)); a.insertBefore(head, a.firstChild);
 
     /* 화면의 바깥 칸은 남겨 본지의 모양새(CSS)를 그대로 받고, 나머지는 비운다 */
@@ -239,10 +260,14 @@
       if (e.matches(".copy")) [].forEach.call(e.children, function (c) {
         if (c.tagName === "P") add(c, lines(c), { p: 1 });
         else if (/^H\d$/.test(c.tagName)) add(c, [Object.assign(rect(c), { keep: 1 })], { head: 1 });
+        else if (c.matches("ol.pred")) add(c, rows(c, "li"));
+        else if (c.querySelector(".cases,.bars") && rect(c).y1 - rect(c).y0 > 560) add(c, rows(c, "li,figcaption"));   // 긴 표는 줄 사이에서 끊는다
         else if (c.querySelectorAll(".mp-power .pm-body").length === 2) {   // 권력지도의 두 상태는 따로 놓을 수 있다
           var q = rect(c), m = rect(c.querySelectorAll(".pm-body")[1]).y0; add(c, [{ y0: q.y0, y1: m }], { float: 1 }); add(c, [{ y0: m, y1: q.y1 }], { float: 1 });
         } else add(c, [rect(c)], { float: c.matches("figure,.mp-visual-unit,.mp-power-slot"), pic: !!c.querySelector("img") && !c.querySelector("svg") });
       });
+      else if (e.matches(".mp-pdf-life")) add(e, rows(e, "h2,dl>div"), { tail: 1 });
+      else if (e.matches(".mp-pdf-src")) add(e, rows(e, "summary,li,p"), { tail: 1 });
       else if (e.matches(".mp-events")) add(e, rows(e, "summary,li"), { tail: 1 });
       else if (e.matches(".mp-limits")) add(e, rows(e, "h2,li"), { tail: 1 });
       else if (e.matches(".mp-more,.mp-pdf-terms")) add(e, rows(e, "h3,a,p"), { tail: 1 });
@@ -270,7 +295,7 @@
       if (b.tail && held.length) { while (held.length) turn(); g = gap(b); }
       if (b.float) {
         var h = U[0].y1 - U[0].y0, left = room() - y - g, k = 1;
-        if (!held.length && b.pic && h > left && h * .76 <= left) k = left / h;
+        if (!held.length && b.pic && h > left && h * .84 <= left) k = left / h;
         if (held.length || h * k > left + .5) { held.push(b); return; }
         y += g; set(b, U[0], U[0], k); prev = { y1: U[0].y1 }; return;
       }
@@ -427,13 +452,13 @@
           for (var ln of whole) if (ln.k === "a" && /^https?:/.test(ln.href)) { try { link(page, ln.href.replace(/\?pdf#/, "#"), x0 + (ln.x - L) * k, yy - (ln.y + ln.h - fr.y0) * k, x0 + (ln.x + ln.w - L) * k, yy - (ln.y - fr.y0) * k); } catch (e) {} }
         }
         if (p) {
-          var bw = plain(page, "MetaPolitics", SIDE, A4[1] - 44, 8.5, 700, INK); bw += 9 + plain(page, info.day, SIDE + bw + 9, A4[1] - 44, 8, 400, GRAY); var max = A4[0] - SIDE * 2 - bw - 24, t = info.title;
+          var bw = plain(page, WHO ? "MetaPolitics PROFILE" : "MetaPolitics", SIDE, A4[1] - 44, 8.5, 700, INK); bw += 9 + plain(page, info.day, SIDE + bw + 9, A4[1] - 44, 8, 400, GRAY); var max = A4[0] - SIDE * 2 - bw - 24, t = info.title;
           if (natural(safe(t), 400, 8) > max) { while (t && natural(safe(t) + "…", 400, 8) > max) t = t.slice(0, -1); t = t.trimEnd() + "…"; }
           plain(page, t, A4[0] - SIDE, A4[1] - 44, 8, 400, GRAY, true);
           page.pushOperators(op("q"), op("RG", [.80, .83, .86].map(n)), op("w", [n(.5)]), op("m", [n(SIDE), n(A4[1] - 52)]), op("l", [n(A4[0] - SIDE), n(A4[1] - 52)]), op("S"), op("Q"));
         }
-        plain(page, info.right || "MetaPolitics", SIDE, FOOT, 7.6, 400, GRAY);
-        if (p === pages.length - 1) { var uw = plain(page, info.url.replace(/^https?:\/\//, ""), SIDE, FOOT + 12, 7.6, 400, GRAY); link(page, info.url, SIDE, FOOT + 9, SIDE + uw, FOOT + 20); }
+        var fx = SIDE + 12 + plain(page, info.right || "MetaPolitics", SIDE, FOOT, 7.6, 400, GRAY);
+        if (p === pages.length - 1) link(page, info.url, fx, FOOT - 3, fx + plain(page, info.url.replace(/^https?:\/\//, ""), fx, FOOT, 7.6, 400, GRAY), FOOT + 9);
         plain(page, (p + 1) + " / " + pages.length, A4[0] - SIDE, FOOT, 8, 500, INK, true);
         tell(.35 + .6 * (p + 1) / pages.length); await wait(0);
       }
@@ -442,9 +467,23 @@
     function safe(t) { return Array.from(t).filter(function (ch) { return ch === " " || cmap[400](ch.codePointAt(0)); }).join(""); }
   }
 
-  /* route: "article/2026-12-30/1" 꼴. tell: 0에서 1까지 진행을 알린다 */
+  async function press(art, faces, info, tell, name) {
+    var pages = plan(blocks(art)); tell(.35);
+    var bytes = await write(art, pages, faces, info, tell); tell(1);
+    return { file: new File([bytes], name.replace(/[\\/:*?"<>|#&{}~]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 84) + ".pdf", { type: "application/pdf" }), pages: pages.length };
+  }
+  /* route: "article/2026-12-30/1" 꼴. 인물 글에서는 쓰지 않는다. tell: 0에서 1까지 진행을 알린다 */
   window.MP_PDF = async function (route, tell) {
     tell = tell || function () {};
+    if (WHO) {
+      var fr = null;
+      try {
+        var g = await Promise.all([load(), stage(route)]); fr = g[1]; tell(.25);
+        var q = fr.contentDocument, name = q.querySelector(".hero .who").textContent.trim(), at = q.querySelector(".hero small").textContent, m = /(\d{4})년 (\d+)월 (\d+)일/.exec(at), link = q.querySelector("link[rel=canonical]");
+        var inf = { title: q.querySelector(".hero h1").textContent.trim(), topic: name, day: m ? m[0] + " 기준" : "", date: m ? m[1] : String(new Date().getFullYear()), url: link ? link.href : location.origin + location.pathname };
+        return await press(await dress(fr, g[0], inf), g[0], inf, tell, "MetaPolitics PROFILE " + name.split("·")[0].trim() + " " + inf.title);
+      } finally { if (fr) fr.remove(); }
+    }
     var date = (/20\d\d-\d\d-\d\d/.exec(route) || [""])[0], seat = route.split("/"), here = document.querySelector("article.story"), frame = null;
     var data = fetch("data/" + date + ".json", {}).then(function (r) { return r.json(); }).then(function (j) {
       return seat[0] === "article" ? j.issue.stories[seat[2] - 1] : seat[0] === "wire" ? [].concat(j.wire.items, j.wire.older || []).filter(function (s) { return s.id === seat[2]; })[0] : null;
@@ -453,9 +492,7 @@
       var got = await Promise.all([load(), stage(route, here && here.querySelector(".mp-power")), data]); frame = got[1]; tell(.25);
       var D = date.split("-"), d = frame.contentDocument, h1 = d.querySelector("article.story h1"), kick = d.querySelector("article.story .kicker span");
       var info = { title: h1.textContent.replace(/\s+/g, " ").trim(), topic: kick ? kick.textContent : "", day: D[0] + "년 " + +D[1] + "월 " + +D[2] + "일 " + "일월화수목금토"[new Date(date + "T00:00:00Z").getUTCDay()] + "요일", terms: got[2] && got[2].terms, url: location.origin + location.pathname + "#" + route };
-      var art = await dress(frame, got[0], info), pages = plan(blocks(art)); tell(.35);
-      var bytes = await write(art, pages, got[0], info, tell); tell(1);
-      return { file: new File([bytes], "MetaPolitics " + date + " " + info.title.replace(/[\\/:*?"<>|#%&{}~]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 60) + ".pdf", { type: "application/pdf" }), pages: pages.length };
+      return await press(await dress(frame, got[0], info), got[0], info, tell, "MetaPolitics " + date + " " + info.title);
     } finally { if (frame) frame.remove(); }
   };
 })();
