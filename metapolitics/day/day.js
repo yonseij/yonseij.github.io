@@ -70,11 +70,10 @@
     "html:is([data-mp-day=II],[data-mp-day=III]) .paper .mp-menu-row:before{content:\"\";position:absolute;z-index:1;top:-6.5px;left:50%;width:168px;height:12px;margin-left:-84px;pointer-events:none;background:var(--mp-day-line) center/168px 12px no-repeat,var(--paper)}}" +
     /* 날짜 곁 표식 */
     ".mp-day-mark{display:flex;align-items:center;justify-content:center;gap:5px;flex:none;width:34px;height:44px;margin:0 -8px;padding:0;position:relative;z-index:1;color:var(--gray);font-size:.875rem;letter-spacing:-.026em;white-space:nowrap}" +
-    ".mp-day-mark i{all:unset;width:18px;height:18px;flex:none;background:var(--mp-day-badge) center/contain no-repeat}.mp-day-mark span{display:none}@media(max-width:767px){.mp-day-mark i{transform:translateX(-3px)}.mp-day-panel{left:calc(var(--gut) - 2px)!important;right:calc(var(--gut) - 2px)!important}}" +
-    /* 세로 휴대폰은 로고와 날짜 사이가 좁다. 표식을 줄여 가운데에 둔다 */
-    "@media(max-width:530px){.mp-day-mark i{width:15px;height:15px;transform:none}}" +
-    /* 휴대폰 GLOBE에는 날짜가 없어 표식만 지구본에 달라붙는다. 날짜와 함께 숨긴다 */
-    "@media(max-width:767px){.paper[data-mode=map] .mp-day-mark{display:none}}" +
+    ".mp-day-mark i{all:unset;width:18px;height:18px;flex:none;background:var(--mp-day-badge) center/contain no-repeat}.mp-day-mark span{display:none}@media(max-width:767px){.mp-day-panel{left:calc(var(--gut) - 2px)!important;right:calc(var(--gut) - 2px)!important}}" +
+    /* 휴대폰은 제호가 좁고 로고에 이미 그날 장식이 있다. 날짜 곁 표식은 숨기고 설명은 메뉴의 한 줄에서 연다 */
+    "@media(max-width:767px){.paper .mast .mp-day-mark{display:none}}" +
+    ".paper .mp-menu .mp-day-go{justify-content:flex-start;gap:8px}.mp-day-go i{width:18px;height:18px;flex:none;background:var(--mp-day-badge) center/contain no-repeat}.mp-day-go svg{margin-left:auto}" +
     "@media(min-width:768px){.mp-day-mark{width:auto;min-width:34px;margin:0;padding:0 6px}.mp-day-mark span{display:inline}.mp-day-mark i{width:20px;height:20px}}" +
     "@media(min-width:1024px){.paper .mast .mp-day-mark{grid-area:1/1;justify-self:start;margin-left:calc(var(--mp-day-x,170px) + 8px)}}" +
     "@media(hover:hover){.mp-day-mark:hover{color:var(--ink)}}" +
@@ -113,13 +112,14 @@
     if (zoom) zoom.close();
     if (!panel) return;
     panel.remove(); panel = null;
-    if (mark) { mark.setAttribute("aria-expanded", "false"); if (back) mark.focus(); }
+    if (mark) { mark.setAttribute("aria-expanded", "false"); if (back) (mark.offsetWidth ? mark : document.querySelector(".paper>.mast>.icon") || mark).focus(); }
   }
   function clear() {
     close(); sel = null; shown = "";
     if (watch) watch.disconnect();
     if (sizer) sizer.disconnect();
     sized = null;
+    var go = document.querySelector(".mp-day-go"); if (go) go.remove();
     if (mark) { mark.remove(); mark = null; }
     delete html.dataset.mpDay; delete html.dataset.mpDayStill;
     art.textContent = "";
@@ -138,6 +138,22 @@
     }
     if (mark.nextElementSibling !== date && !(panel && mark.nextElementSibling === panel)) date.before(mark);
     if (sizer && sized !== date) { sizer.disconnect(); sizer.observe(sized = date); }
+    entry();
+  }
+  /* 휴대폰 메뉴의 기념일 줄. 표식이 보이는 넓은 화면에는 두지 않는다 */
+  function entry() {
+    var box = document.querySelector("#root .sheet.is-menu .mp-menu");
+    if (!box || box.querySelector(".mp-day-go") || !matchMedia("(max-width:767px)").matches) return;
+    var b = el("button", "mp-menu-go mp-day-go"), arrow = box.querySelector(".mp-menu-go svg");
+    b.type = "button"; b.append(el("i"), el("span", "", sel.label));
+    b.setAttribute("aria-label", sel.label + ", 기념일 설명");
+    if (arrow) b.append(arrow.cloneNode(true));
+    b.onclick = function () {
+      var shut = document.querySelector("#root .sheet.is-menu .shead button");
+      if (shut) shut.click();
+      setTimeout(function () { if (sel && mark && mark.isConnected && !panel) open(); }, 60);
+    };
+    box.append(b);
   }
   function open() {
     var s = sel, box = panel = el("div", "mp-day-panel"), shut = el("button", "mp-day-close", "×");
