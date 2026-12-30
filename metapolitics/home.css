@@ -382,7 +382,6 @@ html[data-theme=dark] .paper[data-mode] .mp-top-story.rank-4{--top:#d3a9b4}
 .paper:is([data-mode=today],[data-mode=date]) .mp-top-story>.mp-follow-up svg{display:none}
 @media (min-width:1024px){
 .paper[data-mode] .mp-sections{gap:29px}
-.paper[data-mode] .mp-sections button.mp-prism-tab,.paper[data-mode] .mp-sections button.mp-prism-tab span{font-family:inherit;font-weight:430;letter-spacing:0}
 .paper[data-mode] .mp-date-trigger{font-size:.94rem;color:var(--ink)}
 .paper:is([data-mode=today],[data-mode=date]) .mp-top-story.lead:has(.mp-top-title)>.entry:not(.mp-top-title) time:not(.mp-fixat):after{content:"　심층 발행"}
 .paper:is([data-mode=today],[data-mode=date]) .mp-top-story.dispatch:has(.mp-top-title)>.entry:not(.mp-top-title) time:not(.mp-fixat):after{content:"　동향 발행"}
