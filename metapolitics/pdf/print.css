@@ -1,0 +1,54 @@
+/* PDF로 뽑을 때만 쓰는 모양. 틀(iframe) 안에서 본지의 home.css 위에 덧입는다. 본문 너비 700px이 A4의 166mm가 된다 */
+.mp-pdf-page,.mp-pdf-page body{margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important;scrollbar-gutter:auto!important}
+.mp-pdf-page{font-size:16px!important}
+.mp-pdf-page *{font-family:"MP PDF","Pretendard Variable",sans-serif!important;font-kerning:none!important;font-feature-settings:normal!important;font-variant:normal!important;font-variant-ligatures:none!important;transition:none!important;animation:none!important;text-shadow:none!important;box-shadow:none!important}
+.mp-pdf-page .mp-pdf-nob::before,.mp-pdf-page .mp-pdf-noa::after,.mp-pdf-page .rating::after{content:none!important}
+.mp-pdf-page body :is(.paper,main,.mp-story-columns){display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important}
+.mp-pdf-page article.story{display:block!important;position:absolute!important;left:100px!important;top:0!important;width:700px!important;max-width:none!important;margin:0!important;padding:0!important}
+.mp-pdf-head{display:flex;align-items:flex-end;justify-content:space-between;margin:0 0 26px;padding:0 0 13px;border-bottom:1.6px solid #171b22;color:#474d56;font-size:13px;line-height:1.4}
+.mp-pdf-head img{display:block;width:206px!important;height:auto!important;margin:0!important}
+.mp-pdf-page .story h1{font-size:37px!important;line-height:1.28!important;margin:6px 0 16px!important}
+.mp-pdf-page .story .intro{font-size:18px!important;line-height:1.62!important;margin:0 0 16px!important}
+.mp-pdf-page .story .by{display:flex!important;flex-wrap:wrap;gap:4px 13px;min-height:0!important;margin:0 0 20px!important;padding:0!important;font-size:13px!important}
+.mp-pdf-page .story .by *{font-size:13px!important}
+.mp-pdf-page .story .by :is(button,.times,time){min-height:0!important;padding:0!important;margin:0!important}
+.mp-pdf-page .story .by .times{display:flex!important;gap:13px}
+.mp-pdf-page .mp-ho b{margin:0!important;font-weight:400!important}
+.mp-pdf-page .mp-ho::before,.mp-pdf-page .mp-ho b::before{content:none!important}
+.mp-pdf-page .story :is(.mp-fresh,.mp-asof){margin:0 0 20px!important}
+.mp-pdf-page .story .story-art{margin:0 0 30px!important}
+.mp-pdf-page .story .story-art img{display:block;width:100%!important;height:auto!important;max-height:440px!important;object-fit:cover!important}
+.mp-pdf-page .story .copy{margin:0!important;padding:0!important}
+.mp-pdf-page .story .copy>p{font-size:16.4px!important;line-height:1.8!important;margin:0 0 19px!important;color:#171b22!important}
+.mp-pdf-page .story .copy>h2{font-size:20.5px!important;line-height:1.45!important;margin:34px 0 11px!important}
+.mp-pdf-page .story mark{color:inherit!important}
+.mp-pdf-page .mp-term{color:inherit!important;border-bottom-color:#8d98a3!important}
+.mp-pdf-page .story .copy>:is(figure,.mp-visual-unit,.mp-power-slot){margin:28px 0!important}
+.mp-pdf-page .mp-visual-unit>figure,.mp-pdf-page .mp-power{margin:0!important}
+.mp-pdf-page .mp-body-photo img{display:block;width:auto!important;max-width:100%!important;height:auto!important;max-height:430px!important;margin:0 auto!important}
+.mp-pdf-page .mp-graphic svg{max-height:560px!important}
+.mp-pdf-page .story :is(.mp-cap,.mp-credit,figcaption .mp-credit){font-size:12.8px!important;line-height:1.55!important}
+.mp-pdf-page .mp-credit a{color:inherit!important;border:0!important;text-decoration:none!important}
+.mp-pdf-page .story figure>figcaption{padding-right:0!important}
+.mp-pdf-page .mp-pdf-mode{margin:16px 0 12px;padding:0;font-size:15px;font-weight:700;color:#171b22}
+.mp-pdf-page .mp-power .pm-body+.pm-body{margin-top:22px;padding-top:4px;border-top:1px solid #dfe4e8}
+.mp-pdf-page .story .look{margin:30px 0 0!important}
+.mp-pdf-page .story :is(.mp-events,.mp-limits,.mp-more,.mp-refs,.mp-pdf-terms){margin:30px 0 0!important;padding:16px 0 0!important;border:0!important;border-top:1px solid #171b22!important}
+.mp-pdf-page .story summary{display:block!important;min-height:0!important;height:auto!important;padding:0!important;margin:0 0 10px!important;border:0!important;list-style:none!important}
+.mp-pdf-page .story :is(.mp-events>summary,.mp-refs>summary,.mp-limits>h2,.mp-more>h3,.mp-pdf-terms>h3){font-size:16px!important;font-weight:700!important;line-height:1.5!important;color:#171b22!important;margin:0 0 10px!important;padding:0!important}
+.mp-pdf-page .story :is(.mp-events,.mp-refs)>summary span{display:none!important}
+.mp-pdf-page .mp-pdf-terms p{margin:0 0 7px;font-size:14px;line-height:1.62;color:#474d56;word-break:keep-all}
+.mp-pdf-page .mp-pdf-terms b{margin-right:5px;color:#171b22;font-weight:700}
+.mp-pdf-page .mp-limits li{font-size:14px!important;line-height:1.62!important;margin:0 0 5px!important}
+.mp-pdf-page .story .mp-more a{display:block!important;min-height:0!important;margin:0 0 9px!important;padding:0!important;border:0!important;font-size:14.4px!important}
+.mp-pdf-page .mp-refs section{display:grid!important;grid-template-columns:1fr 1fr;gap:0 26px;margin:0 0 8px!important;padding:0!important;border:0!important}
+.mp-pdf-page .mp-refs section>:is(h4,p){grid-column:1/-1;margin:4px 0 7px!important;font-size:12.8px!important}
+.mp-pdf-page .story .mp-refs section>a{display:block!important;min-height:0!important;margin:0 0 10px!important;padding:0!important;border:0!important;font-size:13.6px!important;line-height:1.45!important;text-decoration:none!important;word-break:keep-all;overflow-wrap:anywhere}
+.mp-pdf-page .mp-refs section>a>span{display:block}
+.mp-pdf-page .mp-refs a small{display:block;margin:1px 0 0!important;font-size:12px!important;line-height:1.45!important;color:#66707b!important}
+.mp-pdf-page .mp-refs .mp-pdf-host{color:#24527a!important;white-space:nowrap}
+.mp-pdf-page .mp-refs .mp-cite-chart{display:block!important;margin:0 0 12px!important;padding:0!important;border:0!important}
+.mp-pdf-page .mp-refs .mp-cite-chart b{display:block;margin:0 0 2px!important;font-size:13.2px!important;line-height:1.45!important}
+.mp-pdf-page .mp-refs .mp-cite-chart p{margin:0 0 2px!important;font-size:12.4px!important;line-height:1.5!important}
+.mp-pdf-page .mp-refs .mp-cite-chart a{display:block!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;font-size:12.4px!important;line-height:1.5!important;text-decoration:none!important}
+.mp-pdf-page .story :is(.mp-body-photo,.story-art) .mp-credit{margin-left:5px!important;padding-left:0!important}
