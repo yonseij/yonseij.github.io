@@ -1,9 +1,8 @@
-/* 제호를 이어서 다섯 번 누르면 AI 발전속도지수(FPI) 카드가 뜬다. 프리즘 두 개가 도는데 왼쪽은 기준 속도, 오른쪽은 이번 달 속도다.
-   값은 지표 저장소가 매월 21일(잠정)과 말일(확정)에 적는 /indicators/fpi.json에서 읽는다. 못 받으면 아무 일도 일어나지 않는다.
-   첫 번째 누름은 원래대로 홈으로 간다. 이 파일을 지우고 index.html의 script 한 줄을 빼면 기능이 통째로 사라진다. */
+/* 메뉴 창의 'AI 발전속도지수'를 누르면 FPI 카드가 뜬다. 프리즘 두 개가 도는데 왼쪽은 기준 속도, 오른쪽은 이번 달 속도다.
+   값은 지표 저장소가 매월 21일(잠정)과 말일(확정)에 적는 /indicators/fpi.json에서 읽는다. 이 파일을 지우고 index.html의 script 한 줄을 빼면 기능이 통째로 사라진다. */
 (function () {
   "use strict";
-  var d = document, n = 0, at = 0, busy = false, BASE = 2.6;
+  var d = document, busy = false, BASE = 2.6;
   var COUNT = ["", "", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉", "열"];
   function chance(p) {
     if (p > .4) return "속도가 그대로였더라도 흔히 나오는 값입니다.";
@@ -46,18 +45,28 @@
     box.addEventListener("close", function () { box.remove(); });
     d.body.appendChild(box); box.showModal();
   }
-  function open() {
-    if (busy || d.querySelector("dialog[open]")) return;
+  /* 값을 받은 다음 메뉴를 닫고 카드를 연다. 못 받으면 메뉴를 그대로 두고 알린다 */
+  function load(b) {
+    if (busy) return;
     busy = true;
     fetch("/indicators/fpi.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (x) {
-      if (x && x.v > 0 && x.p > 0 && /^\d{4}-\d\d-\d\d$/.test(x.d)) show(x);
-    }).catch(function () {}).then(function () { busy = false; });
+      if (!x || !(x.v > 0) || !(x.p > 0) || !/^\d{4}-\d\d-\d\d$/.test(x.d)) throw 0;
+      var shut = d.querySelector("#root .sheet.is-menu .shead button");
+      if (shut) shut.click();
+      show(x);
+    }).catch(function () { if (b.firstChild) b.firstChild.nodeValue = "AI 발전속도지수를 불러오지 못했습니다"; }).then(function () { busy = false; });
   }
-  d.addEventListener("click", function (e) {
-    if (!(e.target instanceof Element) || !e.target.closest("header.mast .brand")) return;
-    var t = Date.now();
-    n = t - at < 700 ? n + 1 : 1; at = t;
-    if (n > 1) { e.stopPropagation(); e.preventDefault(); }   /* 이어 누르는 동안 홈이 거듭 새로고침되지 않게 한다 */
-    if (n === 5) { n = 0; at = 0; open(); }
-  }, true);
+  /* 메뉴 창의 INDEX 뒤(소개 앞)에 둔다. 메뉴를 열 때마다 새로 그려지므로 그때마다 넣는다 */
+  function menu() {
+    var root = d.getElementById("root"), box = root && root.querySelector(".mp-menu");
+    if (!box || box.querySelector(".mp-fpi-go")) return;
+    var go = [].filter.call(box.querySelectorAll(".mp-menu-go"), function (e) { return e.tagName === "BUTTON"; })[0];
+    if (!go) return;
+    var b = d.createElement("button"), v = go.querySelector("svg");
+    b.type = "button"; b.className = "mp-menu-go mp-fpi-go"; b.textContent = "AI 발전속도지수";
+    if (v) b.appendChild(v.cloneNode(true));
+    b.addEventListener("click", function () { load(b); });
+    go.before(b);
+  }
+  new MutationObserver(menu).observe(d.getElementById("root"), { childList: true, subtree: true }); menu();
 })();
