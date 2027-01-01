@@ -965,13 +965,10 @@ html:has(.pr-report){scroll-padding-top:0}
   .pr-agenda li div>span{margin:0}
 }
 @container (min-width:53rem){
-  .paper .pr-report{display:grid;grid-template-columns:minmax(12rem,21%) minmax(0,1fr);column-gap:clamp(40px,7cqi,86px)}
-  .pr-report>*{grid-column:2;min-width:0;max-width:45rem}
-  .pr-report .pr-open{grid-column:1/-1;max-width:none}
-  .pr-report .pr-index{grid-column:1;align-self:start;position:sticky;top:28px;margin-top:48px;max-height:calc(100vh - 56px);overflow:auto}
-  .pr-index ol{display:block}
-  .pr-index button{font-size:1.02rem}
-  .pr-index button[aria-current]{color:var(--pr-blue)}
+  /* 본문은 화면 가운데 둔다. 양옆 칸의 너비를 같게 한다(2027-01-01 발행인: 오른쪽으로 쏠려 보인다). */
+  .paper .pr-report{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,42rem) minmax(0,1fr)}
+  .pr-report>*{grid-column:2;min-width:0}
+  .pr-report .pr-open{grid-column:1/-1}
   .pr-cover:has(.pr-key){display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:5cqi;align-items:center}
   .pr-cover{padding:40px 0;border-bottom:1px solid var(--line)}
   .pr-cover .pr-key{margin:0}
@@ -982,6 +979,13 @@ html:has(.pr-report){scroll-padding-top:0}
   .pr-values strong{font-size:clamp(2.75rem,6cqi,4.25rem)}
   .paper .pr-report .pr-section{font-size:calc(var(--pr-size) * 1.065);margin-top:48px;padding-top:26px}
   .pr-section h2{font-size:1.7em}
+}
+/* 왼쪽 칸이 차례를 담을 만큼 넓을 때만 차례를 옆에 세운다. */
+@container (min-width:64rem){
+  .pr-report .pr-index{grid-column:1;align-self:start;position:sticky;top:28px;margin:48px 28px 0 0;max-height:calc(100vh - 56px);overflow:auto}
+  .pr-index ol{display:block}
+  .pr-index button{font-size:1.02rem}
+  .pr-index button[aria-current]{color:var(--pr-blue)}
 }
 /* 짧은 글에서는 차례와 그 옆 여백을 함께 걷어 낸다. */
 @media screen{
