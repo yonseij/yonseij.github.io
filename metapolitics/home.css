@@ -1178,3 +1178,14 @@ html:has(.pr-report){scroll-padding-top:0}
   .pr-teaser p{font-size:clamp(1rem,1.53cqi,1.125rem)}
   .pr-teaser strong{margin-top:clamp(1.5rem,3.3cqi,2.5rem);font-size:1.05rem;gap:1.1em}
 }
+
+/* 읽는 시간. 목록마다 날짜 곁에, 날짜가 없는 곳은 제목 끝에 작게 붙인다(2027-01-01) */
+.paper:is([data-mode=today],[data-mode=date],[data-mode=deep]) .story-card.row .rowmeta .smallmeta>span.mp-min{display:inline}
+.paper[data-mode=latest] .story-card.row .rowmeta .smallmeta:has(.mp-min),.paper:is([data-mode=today],[data-mode=date]) .mp-front-side>.mp-slim .rowmeta .smallmeta:has(.mp-min),.paper:is([data-mode=today],[data-mode=date]) .mp-front-side>:is(.mp-side-big,.mp-slim) .smallmeta:has(.mp-min){display:flex}
+.paper[data-mode=latest] .story-card.row .rowmeta .smallmeta>:not(.mp-min),.paper:is([data-mode=today],[data-mode=date]) .mp-front-side>.mp-slim .rowmeta .smallmeta>:not(.mp-min){display:none}
+.paper .story-card .smallmeta>.mp-min{white-space:nowrap}
+.mp-minword{white-space:nowrap}
+.paper:is([data-mode=today],[data-mode=date],[data-mode=deep]) .story-card.row .rowmeta .smallmeta>span.mp-min+time:before{content:"\b7"!important;display:inline!important;padding:0 .5em 0 0}
+.paper .mp-minword small{display:inline!important;font-size:max(.75rem,.62em);font-weight:400;letter-spacing:0;color:var(--mp-sub,var(--gray));font-variant-numeric:tabular-nums}
+.paper .prism-archive .pr-teaser>div>span.pr-min{font-size:.885rem;color:#d7e0e7;font-weight:450}
+.paper .pr-edition .pr-min{color:inherit;font-weight:inherit;border-inline-start:1px solid var(--line);padding-inline-start:.65em}
