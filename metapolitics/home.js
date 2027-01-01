@@ -201,6 +201,12 @@ function fw({reports,go}){
   const [items,save]=nf.useState(null),[open,toggle]=nf.useState("");
   function change(next){setTab(next);try{sessionStorage.setItem("mp:prism",next)}catch{}}
   nf.useEffect(()=>{
+    if(id)return;
+    // 공통 화면이 설정한 기본 제목을 현재 열어 둔 목록에 맞춘다.
+    const frame=requestAnimationFrame(()=>{document.title=(tab==="weekly"?"PRISM 주간":"PRISM 특별보고서")+" · MetaPolitics"});
+    return ()=>cancelAnimationFrame(frame);
+  },[id,tab]);
+  nf.useEffect(()=>{
     if(!id)return;
     change("weekly");
     // 공유 주소를 처음 열었을 때도 뒤로 한 번이면 주간 목록이다. 인쇄 틀은 방문 기록을 만들지 않는다.
