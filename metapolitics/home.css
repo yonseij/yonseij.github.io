@@ -1115,6 +1115,11 @@ html:has(.pr-report){scroll-padding-top:0}
 .paper:is([data-mode=today],[data-mode=date]) .mp-grand-front .mp-front-main .mp-top-story:has(.mp-top-title)>.cover{margin:30px auto 0!important}
 .paper:is([data-mode=today],[data-mode=date]) .mp-grand-front .mp-top-story .mp-top-title .headline>p{max-width:860px}
 }
+/* 오른쪽 칸: 작은 그림이 칸을 넘지 않게 하고, 기사가 적어 자리가 남는 날에는 요약을 함께 보인다(2027-01-01) */
+@media (min-width:1024px){
+.paper:is([data-mode=today],[data-mode=date]) .mp-front:not(.mp-special-front) .mp-front-side>.mp-slim .entry .mp-front-thumb{width:100%!important;max-width:111px}
+.paper:is([data-mode=today],[data-mode=date]) .mp-front:not(.mp-special-front) .mp-front-side:not(:has(>.row:nth-of-type(4)))>.mp-slim .headline>p{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;grid-column:1/-1;margin:10px 0 0!important;font-size:.9375rem;line-height:1.55;color:var(--mp-sub)}
+}
 /* 특별·주간 공통 머리와 최신 정기 보고서 표지 */
 .paper[data-mode=prism]>main:has(>.prism-archive){max-width:1120px;inset-inline-end:auto}
 .paper[data-mode=prism] .prism-archive{
