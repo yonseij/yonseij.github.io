@@ -903,7 +903,17 @@ html:has(.pr-report){scroll-padding-top:0}
 .pr-section h2 span{font-size:.7em;letter-spacing:0;font-weight:570;color:var(--pr-blue);font-variant-numeric:tabular-nums}
 .paper .pr-report .pr-section>h3{font-size:1.19em;line-height:1.36;letter-spacing:-.035em;font-weight:680;margin:1.6em 0 .65em;color:var(--ink)}
 .paper .pr-report .pr-section>h3.pr-sub{font-size:1.45em;margin:-.15em 0 .82em;color:var(--pr-blue);text-wrap:balance}
-.paper .pr-report .pr-section>p,.pr-section>ul{font-size:1.075em;line-height:1.81;letter-spacing:-.016em;margin:0 0 1.08em;text-align:left;word-break:normal;overflow-wrap:anywhere;text-wrap:pretty}
+.paper .pr-report .pr-section>p,.pr-section>ul{font-size:1.075em;line-height:1.76;letter-spacing:-.016em;margin:0 0 1.16em}
+.paper .pr-report .pr-section>p[data-mp-fit]{text-wrap:pretty}
+.paper .pr-report .pr-section>ul{line-break:strict;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+@media screen{
+  html:not(.mp-pdf-page) .paper .pr-report .pr-section>p:not([data-mp-flow]){word-break:keep-all}
+  html:not(.mp-pdf-page) .paper .pr-report .pr-section>p[data-mp-flow=flow]{word-break:keep-all;letter-spacing:-.035em;word-spacing:-.035em}
+  html:not(.mp-pdf-page) .paper .pr-report .pr-section>p>.mp-tail:last-child{word-break:keep-all}
+  @container (max-width:16rem){
+    .paper .pr-report .pr-section>p{text-align:start}
+  }
+}
 .paper .pr-report .pr-section>:last-child{margin-bottom:0}
 .paper .pr-report .pr-section a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.21em;text-decoration-color:var(--pr-fade)}
 .paper .pr-report .pr-section a:hover{color:var(--pr-blue)}
@@ -941,6 +951,8 @@ html:has(.pr-report){scroll-padding-top:0}
 .pr-report .mp-pdf-send{margin:0 0 10px}
 .pr-end{border-top:1px solid var(--line);margin-top:14px;padding:9px 0 22px}
 .pr-note,.pr-sources,.pr-print{display:none}
+/* 화면의 줄 끝을 잴 때 숨긴 출처 번호가 본문 글자 수에 섞이지 않게 한다. */
+.pr-report .pr-note::before{content:attr(data-cite)}
 @container (min-width:36rem){
   .pr-index ol{grid-template-columns:repeat(4,1fr)}
   .pr-tools{margin-bottom:18px}
@@ -991,6 +1003,8 @@ html:has(.pr-report){scroll-padding-top:0}
 /* 기사 출처 목록은 화면에서만 펼친다. 인쇄와 PDF에는 아래의 번호와 전체 주소를 쓴다. */
 .pr-report>.mp-refs{margin-top:2rem}
 .mp-pdf-page .pr-report>.mp-refs{display:none!important}
+.mp-pdf-page .paper .story.pr-report .pr-section>p{margin-bottom:14px!important;line-height:1.71!important}
+.mp-pdf-page .paper .pr-report .pr-section .pr-bars>li{padding:.53em 0}
 @media print{.pr-report>.mp-refs{display:none!important}}
 /* 인쇄 전용 출처. 같은 주소는 한 번만 적는다. */
 .pr-report .pr-sources ol{font-size:13.4px;line-height:1.46}

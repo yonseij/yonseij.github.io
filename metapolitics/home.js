@@ -38,7 +38,7 @@ function mpPrismInline(text,refs){
         const [name,...rest]=(title||"").split(" · ");
         index=refs.push([name||host,rest.join(" · ")||label,url])-1;
       }
-      out.push(label,h("span",{key:m.index,className:"pr-note"},"["+(index+1)+"]"));
+      out.push(label,h("span",{key:m.index,className:"pr-note","data-cite":"["+(index+1)+"]"}));
     }
     start=pattern.lastIndex;
   }
@@ -96,7 +96,10 @@ function mpPrismBody(md,refs){
     if(/^## /.test(text)) return h("h3",{key},text.slice(3));
     if(/^- /.test(text)) return h("ul",{key},text.split("\n").map((row,i)=>h("li",{key:i},mpPrismInline(row.replace(/^- /,""),refs))));
     if(/^\|/.test(text)) return mpPrismTable(text,key,refs);
-    return text&&h("p",{key},mpPrismInline(text,refs));
+    if(!text)return null;
+    const parts=mpPrismInline(text,refs);
+    // 정기 보고서의 본문도 기사처럼 숫자와 단위를 묶고 짧은 끝줄을 다듬는다.
+    return h("p",{key},refs?parts.map(part=>typeof part==="string"?F(part):part):parts);
   });
 }
 function mpPrismSections(md){
