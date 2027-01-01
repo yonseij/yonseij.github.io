@@ -23,16 +23,22 @@ const mpPrismArticleLink=KL;
 KL=(route,look)=>mpPrismRoute.test(route)?YL+"/"+route+"/":mpPrismArticleLink(route,look);
 
 function mpPrismInline(text,refs){
-  const h=mpPrismEl, out=[], pattern=/\[([^\]]+)\]\((https?:\/\/[^\s]+?)\)(?=$|[^)])|\*\*([^*]+)\*\*/g;
+  const h=mpPrismEl, out=[], pattern=/\[([^\]]+)\]\((https?:\/\/[^\s]+?)(?: "([^"\n]*)")?\)(?=$|[^)])|\*\*([^*]+)\*\*/g;
   let m,start=0;
   while((m=pattern.exec(text))){
-    if(m.index>start) out.push(text.slice(start,m.index));
-    if(m[3]) out.push(h("strong",{key:m.index},m[3]));
+    if(m.index>start)out.push(text.slice(start,m.index));
+    const [,label,url,title,bold]=m;
+    if(bold)out.push(h("strong",{key:m.index},bold));
+    else if(!refs)out.push(h("a",{key:m.index,href:url,target:"_blank",rel:"noopener noreferrer"},label));
     else {
-      const url=m[2];
-      if(refs&&!refs.includes(url)) refs.push(url);
-      out.push(h("a",{key:m.index,href:url,target:"_blank",rel:"noopener noreferrer"},m[1],
-        refs&&h("span",{className:"pr-note"},"["+ (refs.indexOf(url)+1) +"]")));
+      // 정기 보고서는 화면 맨 아래에 기사와 같은 출처 목록을 둔다. 번호는 인쇄할 때만 보인다.
+      let index=refs.findIndex(row=>row[2]===url);
+      if(index<0){
+        const host=url.split("/")[2].replace(/^www\./,"");
+        const [name,...rest]=(title||"").split(" · ");
+        index=refs.push([name||host,rest.join(" · ")||label,url])-1;
+      }
+      out.push(label,h("span",{key:m.index,className:"pr-note"},"["+(index+1)+"]"));
     }
     start=pattern.lastIndex;
   }
@@ -189,8 +195,9 @@ function mpPrismReport({item,back}){
           h("button",{onClick:()=>jump("pr-"+i),"aria-current":i===current?"location":undefined},
             h("span",null,num(i)),name))))),
       chapters,
-      refs.length>0&&h("section",{className:"copy pr-sources"},h("h2",null,"출처"),
-        h("ol",null,refs.map((url,i)=>h("li",{key:url},h("b",null,"["+(i+1)+"]"),h("a",{href:url},url))))),
+      refs.length>0&&h(Hv,{a:{sources:refs}}),
+      refs.length>0&&h("section",{className:"copy pr-sources"},h("h2",null,"출처·참고 자료"),
+        h("ol",null,refs.map(([,,url],i)=>h("li",{key:url},h("b",null,"["+(i+1)+"]"),h("a",{href:url},url))))),
       h("button",{...send,className:"mp-story-send"},h(Ka,{size:17}),"보고서 공유"),
       h("div",{className:"pr-end"},h("button",{onClick:back},"목록으로"),indexed&&h("button",{onClick:()=>jump("pr-contents")},"차례로"))),
     sharing&&h(aw,{close:()=>share(false),story:{title:item.title,deck:item.summary,topic:"PRISM "+issue,route:"prism/"+item.id,day:item.date}}));

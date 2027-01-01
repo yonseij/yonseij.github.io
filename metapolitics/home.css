@@ -988,6 +988,10 @@ html:has(.pr-report){scroll-padding-top:0}
   .pr-brief .mp-story-send{margin-top:1.6rem}
   .paper[data-mode] .pr-report .pr-cover h1:only-child{margin-bottom:0}
 }
+/* 기사 출처 목록은 화면에서만 펼친다. 인쇄와 PDF에는 아래의 번호와 전체 주소를 쓴다. */
+.pr-report>.mp-refs{margin-top:2rem}
+.mp-pdf-page .pr-report>.mp-refs{display:none!important}
+@media print{.pr-report>.mp-refs{display:none!important}}
 /* 인쇄 전용 출처. 같은 주소는 한 번만 적는다. */
 .pr-report .pr-sources ol{font-size:13.4px;line-height:1.46}
 .pr-report .pr-sources li{display:flex;align-items:baseline;gap:.8em;margin-bottom:7px}
