@@ -906,10 +906,9 @@ html:has(.pr-report){scroll-padding-top:0}
 .paper .pr-report .pr-section>p,.pr-section>ul{font-size:1.075em;line-height:1.76;letter-spacing:-.016em;margin:0 0 1.16em}
 .paper .pr-report .pr-section>p[data-mp-fit]{text-wrap:pretty}
 .paper .pr-report .pr-section>ul{line-break:strict;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+/* 본문은 일반 기사와 같이 줄 끝에서 낱말을 나눈다. 낱말을 안 나누면서 양끝을 맞추면 글자 사이가 벌어진다(2027-01-01) */
 @media screen{
-  html:not(.mp-pdf-page) .paper .pr-report .pr-section>p:not([data-mp-flow]){word-break:keep-all}
-  html:not(.mp-pdf-page) .paper .pr-report .pr-section>p[data-mp-flow=flow]{word-break:keep-all;letter-spacing:-.035em;word-spacing:-.035em}
-  html:not(.mp-pdf-page) .paper .pr-report .pr-section>p>.mp-tail:last-child{word-break:keep-all}
+  .paper .pr-report .pr-section>p{word-break:normal}
   @container (max-width:16rem){
     .paper .pr-report .pr-section>p{text-align:start}
   }
