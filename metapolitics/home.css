@@ -825,3 +825,19 @@ html[data-theme=dark] .mpv{--now:#eba38f}
 @media(min-width:768px){.mask:has(>.sheet.is-menu){align-items:center}.paper[data-mode] .sheet.is-menu{width:min(100%,440px);padding:24px 32px 16px}}
 /* 브리핑: 별표는 다른 화면과 같은 크기로 */
 .paper[data-mode] .brief .rowmeta .rating:not(.urgent),.paper[data-mode] .brief .rowmeta .rating>span{font-size:.75rem;letter-spacing:.09em;color:var(--red)}
+
+/* PRISM 특별·주간 탭(2027-01-01) */
+.prism-tabs{display:flex;gap:26px;margin:22px 0 0;border-bottom:1px solid var(--line)}
+.prism-tabs button{min-height:44px;padding:0 2px;margin-bottom:-1px;border-bottom:3px solid transparent;font-size:1.06rem;font-weight:500;color:var(--mp-sub)}
+.prism-tabs button[aria-selected=true]{color:var(--ink);font-weight:650;border-bottom-color:var(--ink)}
+.prism-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.prism-body{padding:6px 0 34px;border-bottom:1px solid var(--line);color:var(--ink);font-size:1.0625rem;line-height:1.78;word-break:keep-all;overflow-wrap:anywhere}
+.prism-body p,.prism-body ul{margin:0 0 1.05em;max-width:42em}.prism-body ul{padding-left:1.1em;list-style:disc}.prism-body li{margin:0 0 .6em}
+.prism-body h3{font-size:1.36rem;font-weight:650;line-height:1.35;margin:1.9em 0 .7em}.prism-body h4{font-size:1.1rem;font-weight:650;margin:1.6em 0 .5em}
+.prism-body a{color:inherit;text-decoration:underline;text-decoration-color:var(--gray);text-underline-offset:3px}
+.prism-table{overflow-x:auto;margin:0 0 1.4em}.prism-table table{border-collapse:collapse;width:100%;min-width:22rem;font-size:.94rem;line-height:1.5}
+.prism-table th,.prism-table td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}.prism-table th{font-weight:600;color:var(--mp-sub);border-bottom-color:var(--ink);white-space:nowrap}
+.prism-close{min-height:44px;font-size:.95rem;color:var(--mp-sub);text-decoration:underline;text-underline-offset:3px}
+.prism-archive>.prism-tabs,.prism-archive>.prism-body{grid-column:1/-1;min-width:0}
+.paper[data-mode] .prism-archive>.prism-item>span span{font-size:inherit!important;letter-spacing:inherit}
+.prism-table th,.prism-table td{word-break:keep-all;overflow-wrap:normal}.prism-table td:first-child{min-width:7.5em}
