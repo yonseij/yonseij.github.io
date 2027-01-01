@@ -239,17 +239,35 @@ function fw({reports,go}){
       items!==null&&h("button",{onClick:()=>history.back()},"목록으로"));
   }
   const special=[...reports].sort((a,b)=>b.date.localeCompare(a.date));
+  // 첫 정기 보고서만 크게 싣되, 그보다 최근에 올린 주간 단문의 순서는 바꾸지 않는다.
+  const latest=Array.isArray(items)&&items.find(f=>mpPrismRoute.test("prism/"+f.id));
+  function entry(f){
+    const title=F(f.reportTitle||f.title),issue=mpPrismIssue(f);
+    const attrs={key:f.id,href:"#prism/"+f.id,
+      onClick:e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();go("prism/"+f.id)}}};
+    if(f!==latest)return h("a",{...attrs,className:"prism-item pr-entry"},
+      h("time",{dateTime:f.date},h("b",null,f.label," ",issue),Lr(f.date)),h("span",null,title));
+    const cover=mpPrismSections(f.md).cover;
+    const media=cover&&mpPrismImage.exec(cover);
+    return h("a",{...attrs,className:"prism-item pr-entry pr-lead","aria-labelledby":"pr-lead-issue pr-lead-title"},
+      media&&h("figure",{className:"pr-jacket"},
+        h("img",{src:media[2],alt:media[1],decoding:"async",onError:e=>{e.currentTarget.parentElement.hidden=true}}),
+        (media[3]||media[4])&&h("figcaption",null,[media[3],media[4]].filter(Boolean).join(" · ").replace(/\[([^\]]+)\]\(https?:\/\/[^)]+\)/g,"$1"))),
+      h("div",{className:"pr-teaser"},
+        h("div",{id:"pr-lead-issue"},h("b",null,f.label," ",issue),h("time",{dateTime:f.date},Lr(f.date))),
+        h("h2",{id:"pr-lead-title"},title),
+        f.summary&&h("p",null,f.summary),
+        h("strong",null,"보고서 읽기",h("span",{"aria-hidden":true},"→"))));
+  }
   return h("section",{className:"prism-archive"},h("h1",null,"PRISM"),
     h("div",{className:"prism-tabs",role:"tablist","aria-label":"PRISM 분류"},
       [["special","특별"],["weekly","주간"]].map(([key,label])=>h("button",{role:"tab",key,"aria-selected":tab===key,onClick:()=>change(key)},label))),
-    h("p",null,tab==="special"?"기존 전망을 고쳐야 할 만큼 큰 변화가 생겼을 때만 냅니다. 정해진 발행일은 없습니다.":"앞으로 크게 번질 수 있는 일을 확률과 함께 짚습니다. 매주 일요일에 냅니다."),
+    h("p",null,tab==="special"?"기존 전망을 고쳐야 할 만큼 큰 변화가 생겼을 때만 냅니다. 정해진 발행일은 없습니다.":h(nf.Fragment,null,"앞으로 크게 번질 수 있는 일을 확률과 함께 짚습니다. ",h("span",null,"매주 일요일에 냅니다."))),
     tab==="special"?(special.length?special.map(f=>h("button",{key:ra(f),className:"prism-item",onClick:()=>go(ra(f))},
       h("time",{dateTime:f.date},Lr(f.date),f.withdrawn?" · 철회":""),h("span",null,F(f.title)))):status("아직 발행된 특별보고서가 없습니다.")):
     items===null?status("불러오고 있습니다."):items==="fail"?status("불러오지 못했습니다. 잠시 뒤 다시 열어 주세요."):
     !items.length?status("아직 실린 글이 없습니다."):items.map(f=>{
-      if(mpPrismRoute.test("prism/"+f.id))return h("a",{className:"prism-item pr-entry",href:"#prism/"+f.id,key:f.id,
-        onClick:e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();go("prism/"+f.id)}}},
-        h("time",{dateTime:f.date},h("b",null,f.label," ",mpPrismIssue(f)),Lr(f.date)),h("span",null,F(f.reportTitle||f.title)));
+      if(mpPrismRoute.test("prism/"+f.id))return entry(f);
       const expanded=open===f.id;
       return h(nf.Fragment,{key:f.id},h("button",{className:"prism-item","aria-expanded":expanded,onClick:()=>toggle(expanded?"":f.id)},
         h("time",{dateTime:f.date},Lr(f.date)," · ",f.label),h("span",null,F(f.title))),
