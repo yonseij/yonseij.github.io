@@ -115,7 +115,7 @@
     /* 지금 고른 보기의 선, 행위자 */
     function view() {
       var b = D[S.mode], s = S.at === "now" ? null : states[S.at], x = s && s[S.mode] || {}, lines = {};
-      Object.keys(b.lines).forEach(function (k) { if ((x.drop || []).indexOf(k) < 0) lines[k] = Object.assign({}, b.lines[k], x.lines && x.lines[k]); });
+      Object.keys(Object.assign({}, b.lines, x.lines)).forEach(function (k) { if ((x.drop || []).indexOf(k) < 0) lines[k] = Object.assign({}, b.lines[k], x.lines && x.lines[k]); });
       return { text: b.text, why: b.why, key: x.key || b.key, quiet: b.quiet || [], hide: s && s.hide || [], lines: lines, state: s, node: function (id) {
         return Object.assign({}, D.nodes[id], s && s.nodes && s.nodes[id]);
       } };
