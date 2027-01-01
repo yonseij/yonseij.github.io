@@ -22,7 +22,7 @@ if(location.hash){var e=d.getElementById(decodeURIComponent(location.hash.slice(
 d.readyState==="loading"?d.addEventListener("DOMContentLoaded",fill):fill();
 /* 휴관(2026-12-31 저녁 발행인 지시). 2027-01-01 오후 발행인이 1월 2일 05:30에 다시 열기로 했다. 이 시각까지는 비밀번호를 기억한 브라우저도 안내문만 보고, 지나면 저절로 풀린다.
    바로 열려면 SHUT을 지난 시각(예: 0)으로 바꾼다. 기억해 둔 열쇠는 지우지 않는다 */
-var SHUT=Date.parse("2027-01-02T05:30:00+09:00"),shut=Date.now()<SHUT;
+var SHUT=0/* 2027-01-01 16시 30분대, 발행인 지시로 바로 엶 */,shut=Date.now()<SHUT;
 raw=shut?null:get("localStorage")||get("sessionStorage")||null;if(raw)return;
 var t="system";try{t=localStorage.getItem("mp:theme")||t}catch(e){}
 var dark=t==="dark"||t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
