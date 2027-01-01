@@ -77,3 +77,45 @@
 .mp-pdf-who .src li{list-style:none!important}
 .mp-pdf-who .src .mp-pdf-host{color:var(--blue)!important}
 .mp-pdf-who .copy>p{text-align:justify!important;text-justify:inter-character;word-break:normal!important;line-break:strict}
+
+/* PRISM. 본문은 절마다 별개의 .copy로, 도표와 일정은 한 덩이로 넘긴다. */
+.mp-pdf-page .paper .pr-report{--pr-size:16px!important;--pr-blue:#174e72;--pr-fade:#474d56;--ink:#171b22;--line:#ced5da;--paper:white;--mp-copy:#171b22;--mp-sub:#474d56}
+.mp-pdf-page .pr-report :is(.pr-tools,.pr-index,.pr-end,.pr-print){display:none!important}
+.mp-pdf-page .pr-report>*{max-width:none}
+.mp-pdf-page .pr-report .pr-issue{padding:0 0 10px}
+.mp-pdf-page .pr-report .pr-issue strong{font-size:27px}
+.mp-pdf-page .pr-report .pr-cover{display:block!important;padding:12px 0 0;border:0}
+.mp-pdf-page .pr-report .pr-cover h1{font-size:34px!important;margin:4px 0 9px!important}
+.mp-pdf-page .pr-report .pr-cover p{font-size:18px;line-height:1.58;max-width:none}
+.mp-pdf-page .pr-report .pr-key{margin:14px 0 0;padding:13px 22px}
+.mp-pdf-page .pr-report .pr-key-label{padding:0 0 8px;display:flex;font-size:16px}
+.mp-pdf-page .pr-report .pr-key-label b{margin:0}
+.mp-pdf-page .pr-report .pr-values{padding:8px 0 0;gap:40px}
+.mp-pdf-page .pr-report .pr-values strong{font-size:38px}
+.mp-pdf-page .pr-report .pr-meter{height:11px;margin:6px 0 2px}
+.mp-pdf-page .pr-report .pr-section,.mp-pdf-page .pr-report .pr-sources{display:block;border:0;margin:0!important;padding:0!important}
+.mp-pdf-page .paper .pr-report .copy>h2{font-size:23px!important;border-top:1px solid var(--ink);padding:12px 0 0!important;margin:22px 0 11px!important}
+.mp-pdf-page .pr-report .copy>h3{margin:20px 0 10px!important;font-size:19px!important}
+.mp-pdf-page .pr-report .pr-note{display:inline}
+.mp-pdf-page .pr-report .pr-section ol>li{padding:.8em 0}
+.mp-pdf-page .pr-report .pr-section .pr-bars>li{padding:.72em 0}
+.mp-pdf-page .paper .pr-report .pr-section>p{font-size:16.3px!important;line-height:1.76!important}
+.mp-pdf-page .pr-report .pr-market h3{margin:0 0 6px;font-size:17px}
+.mp-pdf-page .pr-report .pr-section .pr-market>li{padding:9px 0}
+.mp-pdf-page .pr-report .pr-market dl{grid-template-columns:repeat(4,1fr)}
+.mp-pdf-page .pr-report .pr-section :is(.pr-bars,.pr-market,.pr-agenda){margin:14px 0}
+.mp-pdf-page .pr-report .pr-market dd{font-size:15px}
+.mp-pdf-page .pr-report .pr-bars li{grid-template-columns:minmax(0,1.6fr) 6.6em 1fr minmax(4.4em,max-content);gap:.8em}
+.mp-pdf-page .pr-report .pr-bars :is(li>span:first-child,strong){grid-column:auto;grid-row:auto}
+.mp-pdf-page .pr-report .pr-agenda li{grid-template-columns:1fr 5fr}
+.mp-pdf-page .pr-report .pr-agenda li>div{display:grid;grid-template-columns:1fr 1fr;gap:1.5em}
+.mp-pdf-page .pr-report .pr-agenda li div>span{margin-top:0}
+.mp-pdf-page .pr-report .pr-section>ul{font-size:16px;line-height:1.65}
+.mp-pdf-page .pr-report .pr-section>ul>li{padding:.6em 0}
+.mp-pdf-page .pr-report .pr-section>ul>li:first-child{padding-top:0}
+.mp-pdf-page .pr-report .pr-sources li{margin-bottom:5px}
+.mp-pdf-page .pr-report .pr-cover:has(.pr-media){display:grid!important;grid-template-columns:1fr 1fr;gap:0 25px;align-items:center}
+.mp-pdf-page .pr-report .pr-cover>.pr-media{margin:0}
+.mp-pdf-page .pr-report .pr-cover>.pr-media img{max-height:290px!important}
+.mp-pdf-page .pr-report .pr-cover .pr-key{grid-column:1/-1}
+.mp-pdf-page .pr-report .pr-media figcaption{font-size:13px!important;line-height:1.5!important}

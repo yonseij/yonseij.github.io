@@ -8,7 +8,7 @@
   if (window.name === "mp-pdf") return;   // PDF를 짓는 틀 안에서는 단추를 넣지 않는다
   var d = document, me = d.currentScript, BASE = me.src.replace(/pdf\.js.*$/, ""), VER = (/\?.*/.exec(me.src) || [""])[0], making = null, done = {};
   var WHO = /^\/profile\/(?!index)[\w-]+(\.html)?$/.test(location.pathname);
-  var route = function () { if (WHO) return "profile"; var r = decodeURIComponent(location.hash.slice(1)); return /^(article|wire|news)\/[^/]+\/[^/]+$/.test(r) ? r : ""; };
+  var route = function () { if (WHO) return "profile"; var r = decodeURIComponent(location.hash.slice(1)); if (/^prism\/\d{4}-\d\d-\d\d-report$/.test(r)) return r; return /^(article|wire|news)\/[^/]+\/[^/]+$/.test(r) ? r : ""; };
   var ICON = function (n) { return '<svg width="' + n + '" height="' + n + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-12z"/><path d="M14.5 2.5v5h5"/><path d="M12 11v6.5M9.2 14.9 12 17.7l2.8-2.8"/></svg>'; };
   var css = d.createElement("style");
   css.textContent = ".mp-pdf-box{--mp-pdf-c:var(--red,var(--blue))}.mp-pdf-send{display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;width:100%;min-height:44px;margin:-6px 0 16px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--red);font:700 15px/1.58 var(--mp,inherit);letter-spacing:-.015em;cursor:pointer}" +
@@ -40,7 +40,7 @@
     box.addEventListener("close", function () { box.remove(); if (url) setTimeout(function () { URL.revokeObjectURL(url); }, 6e5); if (from && from.isConnected) from.focus({ preventScroll: true }); });
     d.body.appendChild(box); box.showModal(); go();
     function go() {
-      put.innerHTML = '<p>기사를 A4에 맞춰 옮기고 있습니다.</p><div class="mp-pdf-bar"><i></i></div>';
+      put.innerHTML = '<p>' + (r.startsWith('prism/') ? '보고서를' : '기사를') + ' A4에 맞춰 옮기고 있습니다.</p><div class="mp-pdf-bar"><i></i></div>';
       var bar = put.querySelector("i"), tell = function (v) { bar.style.transform = "scaleX(" + Math.max(.04, v) + ")"; };
       build(r, tell).then(function (x) {
         if (!box.isConnected) return;

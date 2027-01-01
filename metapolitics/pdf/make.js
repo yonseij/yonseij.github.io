@@ -120,7 +120,7 @@
     var seen = new Promise(function (ok, no) { css.onload = ok; css.onerror = function () { no(Error("print.css")); }; }); d.head.append(css);
     faces.forEach(function (x) { d.fonts.add(new w.FontFace("MP PDF", x[1], { weight: x[0] })); });
     d.body.replaceChildren(top);
-    a.querySelectorAll("img").forEach(function (i) { i.loading = "eager"; i.removeAttribute("srcset"); if (/\/small\//.test(i.src)) i.src = i.src.replace("/small/", "/photo/"); });
+    a.querySelectorAll("img").forEach(function (i) { i.loading = "eager"; i.removeAttribute("srcset"); if (!i.closest(".pr-media") && /\/small\//.test(i.src)) i.src = i.src.replace("/small/", "/photo/"); });
     var pics = [].map.call(a.querySelectorAll("img"), function (i) {
       return i.decode().catch(function () { return wait(600).then(function () { return i.decode(); }); }).catch(function () { var g = i.closest("figure"); (g || i).remove(); });
     });
@@ -260,6 +260,10 @@
       if (e.matches(".copy")) [].forEach.call(e.children, function (c) {
         if (c.tagName === "P") add(c, lines(c), { p: 1 });
         else if (/^H\d$/.test(c.tagName)) add(c, [Object.assign(rect(c), { keep: 1 })], { head: 1 });
+        // PRISM은 사진과 설명을 한 덩어리로, 원고에 놓인 순서대로 넘긴다.
+        else if (c.matches(".pr-report .pr-media")) add(c, [rect(c)]);
+        else if (c.matches(".pr-sources ol, .pr-section ul")) add(c, rows(c, "li"));
+        else if (c.matches(".pr-bars,.pr-market,.pr-agenda,.pr-report .prism-table") && rect(c).y1 - rect(c).y0 > 950) add(c, rows(c, "li,thead,tbody tr"));
         else if (c.matches("ol.pred")) add(c, rows(c, "li"));
         else if (c.querySelector(".cases,.bars") && rect(c).y1 - rect(c).y0 > 560) add(c, rows(c, "li,figcaption"));   // 긴 표는 줄 사이에서 끊는다
         else if (c.querySelectorAll(".mp-power .pm-body").length === 2) {   // 권력지도의 두 상태는 따로 놓을 수 있다
@@ -314,6 +318,12 @@
         var j = i; while (U[j].keep && j < U.length - 1) j++;   // 제목은 다음 항목과 붙여 둔다
         var need = (U[j].fit || U[j].y1) - U[i].y0;
         if (U[j].keep && next) need += Math.max(0, next.units[0].y0 - U[j].y1) + (next.p ? Math.min(2, next.units.length) * (next.units[0].y1 - next.units[0].y0) : next.float ? 0 : Math.min(300, next.units[0].y1 - next.units[0].y0));
+        if (b.head && next && next.e.matches(".pr-report .pr-media")) need = next.units[0].y1 - U[i].y0;
+        // 보고서의 절 이름과 기사 제목이 이어지면 첫 두 줄까지 같은 쪽에 둔다.
+        if (b.head && next && next.head && b.e.matches(".pr-section h2") && list[n + 2]) {
+          var after = list[n + 2].units;
+          need = after[Math.min(after.length - 1, 1)].y1 - U[i].y0;
+        }
         if (y && y + g + need > room()) { turn(); g = y ? GAP : 0; }
         y += g; g = 0;
         var tall = U[j].y1 - U[i].y0, m = tall > room() ? room() / tall : 1;
@@ -485,13 +495,18 @@
       } finally { if (fr) fr.remove(); }
     }
     var date = (/20\d\d-\d\d-\d\d/.exec(route) || [""])[0], seat = route.split("/"), here = document.querySelector("article.story"), frame = null;
-    var data = fetch("data/" + date + ".json", {}).then(function (r) { return r.json(); }).then(function (j) {
+    var prism = seat[0] === "prism";
+    var data = prism ? Promise.resolve(null) : fetch("data/" + date + ".json", {}).then(function (r) { return r.json(); }).then(function (j) {
       return seat[0] === "article" ? j.issue.stories[seat[2] - 1] : seat[0] === "wire" ? [].concat(j.wire.items, j.wire.older || []).filter(function (s) { return s.id === seat[2]; })[0] : null;
     }).catch(function () { return null; });
     try {
       var got = await Promise.all([load(), stage(route, here && here.querySelector(".mp-power")), data]); frame = got[1]; tell(.25);
       var D = date.split("-"), d = frame.contentDocument, h1 = d.querySelector("article.story h1"), kick = d.querySelector("article.story .kicker span");
       var info = { title: h1.textContent.replace(/\s+/g, " ").trim(), topic: kick ? kick.textContent : "", day: D[0] + "년 " + +D[1] + "월 " + +D[2] + "일 " + "일월화수목금토"[new Date(date + "T00:00:00Z").getUTCDay()] + "요일", terms: got[2] && got[2].terms, url: location.origin + location.pathname + "#" + route };
+      if (prism) {
+        info.topic = "PRISM";
+        info.url = "https://yonseij.github.io/metapolitics/" + route + "/";
+      }
       return await press(await dress(frame, got[0], info), got[0], info, tell, "MetaPolitics " + date + " " + info.title);
     } finally { if (frame) frame.remove(); }
   };
