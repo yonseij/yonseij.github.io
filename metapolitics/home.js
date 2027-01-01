@@ -161,6 +161,7 @@ function mpPrismReport({item,back}){
   });
   nf.useEffect(()=>{
     const old=document.title;
+    // 브라우저의 기본 공유와 방문 기록에는 공개 제목만 남긴다.
     document.title=item.title+" · PRISM "+issue+" · "+Lr(item.date)+" · MetaPolitics";
     if(!indexed)return ()=>{document.title=old};
     const heads=Array.from(document.querySelectorAll(".pr-section>h2"));
@@ -181,7 +182,7 @@ function mpPrismReport({item,back}){
           h("strong",{lang:"en"},"PRISM"),h("b",null,item.label),
           h("div",{className:"pr-edition"},h("span",null,issue),h("time",{dateTime:item.date},Lr(item.date)))),
         h("div",{className:"pr-cover"},
-          h("div",null,h("h1",null,item.title),item.summary&&h("p",null,item.summary)),
+          h("div",null,h("h1",null,item.reportTitle||item.title),item.summary&&h("p",null,item.summary)),
           lead,h(mpPrismKey,{rates}))),
       indexed&&h("div",{className:"pr-index",id:"pr-contents",tabIndex:-1,style:{gridRow:"2 / span "+parts.length}},
         h("b",null,"차례"),h("ol",{"aria-label":"보고서 차례"},sections.map(({name},i)=>h("li",{key:i},
@@ -235,7 +236,7 @@ function fw({reports,go}){
     !items.length?status("아직 실린 글이 없습니다."):items.map(f=>{
       if(mpPrismRoute.test("prism/"+f.id))return h("a",{className:"prism-item pr-entry",href:"#prism/"+f.id,key:f.id,
         onClick:e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();go("prism/"+f.id)}}},
-        h("time",{dateTime:f.date},h("b",null,f.label," ",mpPrismIssue(f)),Lr(f.date)),h("span",null,F(f.title)));
+        h("time",{dateTime:f.date},h("b",null,f.label," ",mpPrismIssue(f)),Lr(f.date)),h("span",null,F(f.reportTitle||f.title)));
       const expanded=open===f.id;
       return h(nf.Fragment,{key:f.id},h("button",{className:"prism-item","aria-expanded":expanded,onClick:()=>toggle(expanded?"":f.id)},
         h("time",{dateTime:f.date},Lr(f.date)," · ",f.label),h("span",null,F(f.title))),

@@ -848,7 +848,7 @@ html[data-theme=dark] .mpv{--now:#eba38f}
 .prism-archive .pr-entry time b{display:block;margin:0 0 3px;color:var(--ink);font-weight:650}
 .prism-archive .pr-entry:hover>span{color:var(--red)}
 .paper[data-mode=prism]>main:has(.pr-report){max-width:1120px;inset-inline-end:auto;container-type:inline-size}
-.paper:has(.pr-report) :is(.mp-issue-date,.mp-reviewlist,.mp-menu-row){display:none!important}
+.paper:has(.pr-report) :is(.mp-reviewlist,.mp-menu-row){display:none!important}
 .paper:has(.pr-report) .mast{border-bottom:1px solid var(--line)}
 .paper .story.pr-report{padding:0;margin:0 auto;max-width:none;color:var(--ink);font:400 1rem/1.55 var(--mp);letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;--pr-blue:#174e72;--pr-fade:#536675}
 html[data-theme=dark] .paper .pr-report{--pr-blue:#9ed6f4;--pr-fade:var(--mp-sub)}
