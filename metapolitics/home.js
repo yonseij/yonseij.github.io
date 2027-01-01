@@ -204,7 +204,7 @@ function mpPrismReport({item,back}){
 }
 function fw({reports,go}){
   const h=mpPrismEl,id=mpPrismRoute.exec(location.hash.slice(1))?.[1];
-  const [tab,setTab]=nf.useState(()=>{try{return id||sessionStorage.getItem("mp:prism")==="weekly"?"weekly":"special"}catch{return id?"weekly":"special"}});
+  const [tab,setTab]=nf.useState(()=>{try{return !id&&sessionStorage.getItem("mp:prism")==="special"?"special":"weekly"}catch{return "weekly"}});
   const [items,save]=nf.useState(null),[open,toggle]=nf.useState("");
   function change(next){setTab(next);try{sessionStorage.setItem("mp:prism",next)}catch{}}
   nf.useEffect(()=>{
