@@ -5,13 +5,14 @@ html[data-theme=dark] .sw{--dp:#4a90d8;--ppp:#dc6449;--etc:#8b99a5;--track:#1f2a
 .sw button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit}
 .sw :focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:2px}
 .sw [data-p=dp]{--c:var(--dp)}.sw [data-p=ppp]{--c:var(--ppp)}.sw [data-p=etc]{--c:var(--etc)}
-.sw-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:20px 0 12px;border-bottom:1.5px solid var(--ink)}
-.sw-top h1{display:flex;align-items:flex-end;gap:9px;font:700 29px/1 "MetaPolitics Sans",var(--mp);letter-spacing:.01em}
-.sw-mark{display:flex;align-items:flex-end;gap:2.5px;height:22px}.sw-mark i{width:3.5px;background:var(--dp);border-radius:1px 1px 0 0}.sw-mark i:nth-child(2n){background:var(--ink)}
+.sw-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 12px;border-bottom:1.5px solid var(--ink)}
+.sw-top h1{display:flex;align-items:center;gap:8px;font:700 29px/1 "MetaPolitics Sans",var(--mp);letter-spacing:.01em}
+.sw-mark svg{display:block;width:38px;height:35px;fill:none;stroke-width:11.5}.sw-mark path:nth-child(1){stroke:#287ba9}.sw-mark path:nth-child(2){stroke:#d56754}.sw-mark path:nth-child(3){stroke:#e8ae4d}.sw-mark path:nth-child(4){stroke:#86b94b}.sw-mark path:nth-child(5){stroke:var(--ink);stroke-width:6.5;stroke-linecap:round}.sw-mark circle{fill:var(--ink)}
+html[data-theme=dark] .sw-mark path:nth-child(1){stroke:#52a9d6}html[data-theme=dark] .sw-mark path:nth-child(2){stroke:#f18973}html[data-theme=dark] .sw-mark path:nth-child(3){stroke:#f2c16d}html[data-theme=dark] .sw-mark path:nth-child(4){stroke:#a5d16c}
 .sw-top p{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 12px;font-size:14px;line-height:1.4;color:var(--mp-sub);text-align:right}.sw-top p b{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
 .sw-tabs{display:flex;border-bottom:1px solid var(--line)}
 .sw .sw-tabs button{flex:1;text-align:center;min-height:48px;padding:0 4px;margin-bottom:-1px;border-bottom:2.5px solid transparent;font-size:15.5px;font-weight:500;color:var(--mp-sub);white-space:nowrap}
-.sw .sw-tabs [aria-selected=true]{color:var(--ink);font-weight:680;border-bottom-color:var(--dp)}
+.sw .sw-tabs [aria-selected=true]{color:var(--ink);font-weight:680;border-bottom-color:var(--ink)}
 .sw-head{padding:26px 0 4px}.sw :is(.sw-head,.sw-past) h2{font:700 clamp(1.42rem,5.6vw,1.85rem)/1.34 var(--mp);letter-spacing:-.035em;text-wrap:balance}
 .sw :is(.sw-head,.sw-past)>p{margin-top:12px;font-size:16.5px;line-height:1.72}
 .sw-sec{margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
@@ -48,7 +49,7 @@ html[data-theme=dark] .sw{--dp:#4a90d8;--ppp:#dc6449;--etc:#8b99a5;--track:#1f2a
 .sw-steps{margin-top:8px!important}.sw-steps li{display:grid;grid-template-columns:6.2em 1fr;gap:12px;padding:10px 0;font-size:15.5px;line-height:1.5}.sw-steps li+li{border-top:1px solid var(--line)}.sw-steps time{font-weight:640;font-variant-numeric:tabular-nums}.sw-steps .past{color:var(--mp-sub)}
 /* 복기 */
 .sw-picks{margin-top:20px;display:grid;gap:4px;padding:8px 0;border-block:1px solid var(--line)}.sw-picks>div{display:grid;grid-template-columns:2.6em 1fr;gap:10px}.sw-picks>div>div{display:flex;flex-wrap:wrap;gap:0 18px}.sw-picks span{line-height:44px;font-size:14px;color:var(--mp-sub)}
-.sw-picks button{min-height:44px;padding:0;font-size:15px;font-weight:500;color:var(--mp-sub);white-space:nowrap}.sw-picks [aria-pressed=true]{color:var(--ink);font-weight:680;box-shadow:inset 0 -2px var(--dp);border-radius:0}
+.sw-picks button{min-height:44px;padding:0;font-size:15px;font-weight:500;color:var(--mp-sub);white-space:nowrap}.sw-picks [aria-pressed=true]{color:var(--ink);font-weight:680;box-shadow:inset 0 -2px var(--ink);border-radius:0}
 .sw-past{padding-top:24px}.sw .sw-past>.sw-date{margin:0 0 6px;font-size:14px;line-height:1.5;color:var(--mp-sub)}
 /* 일정 */
 .sw-next{margin-top:18px!important;border-top:1px solid var(--line)}.sw-next li{display:grid;grid-template-columns:8.6em 1fr auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.5}.sw-next time{font-size:14.5px;font-variant-numeric:tabular-nums}.sw-next b{display:block;font-weight:650}.sw-next div span{display:block;font-size:14px;line-height:1.55;color:var(--mp-sub)}.sw-next small{font-size:13.5px;color:var(--mp-sub)}

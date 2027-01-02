@@ -4,6 +4,8 @@
 (function(){
 const el=(tag,cls,...kids)=>{const n=document.createElement(tag);if(cls)n.className=cls;n.append(...kids.flat(9).filter(k=>k!=null&&k!==false).map(k=>typeof k==="string"?k.replace(/%(?=포인트)/g,"%\u2060"):k));return n};
 const put=(n,o)=>{for(const k in o)n.setAttribute(k,o[k]);return n};
+// 아이콘(2027-01-02 발행인이 고름): 흔들리는 추와 로고의 네 색. 추는 주요 정당 색으로 읽히는 파랑과 빨강이 아니라 초록 위에 둔다
+const MARK='<svg viewBox="0.5 1 63 58" aria-hidden="true" focusable="false"><path d="M4.37 43.02A47 47 0 0 0 16.31 49.30"/><path d="M18.65 50.06A47 47 0 0 0 30.77 51.98"/><path d="M33.23 51.98A47 47 0 0 0 45.35 50.06"/><path d="M47.69 49.30A47 47 0 0 0 59.63 43.02"/><path d="M32 7L42.94 30.77"/><circle cx="42.94" cy="30.77" r="9"/></svg>';
 const today=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
 const gap=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const day=(d,y)=>{const[Y,M,D]=d.split("-").map(Number);return(y?Y+"년 ":"")+M+"월 "+D+"일"};
@@ -89,7 +91,7 @@ function mount(root,{season}={}){
     const nav=put(el("div","sw-tabs",t.map(([id,name])=>{const b=put(el("button","",name),{type:"button",role:"tab",id:"sw-t-"+id,"aria-selected":id===tab,"aria-controls":"sw-panel",tabindex:id===tab?0:-1});
       b.onclick=()=>{tab=id;draw();box.querySelector("#sw-t-"+id).focus({preventScroll:true})};
       b.onkeydown=k=>{const i=t.findIndex(x=>x[0]===id),n=k.key==="ArrowRight"?i+1:k.key==="ArrowLeft"?i-1:-9;if(n>-9){k.preventDefault();tab=t[(n+t.length)%t.length][0];draw();box.querySelector("#sw-t-"+tab).focus({preventScroll:true})}};return b})),{role:"tablist","aria-label":"SWING 차례"});
-    const mark=el("span","sw-mark",[9,15,20,13,17].map(h=>{const i=el("i");i.style.height=h+"px";return i}));put(mark,{"aria-hidden":"true"});
+    const mark=el("span","sw-mark");mark.innerHTML=MARK;
     box.replaceChildren(el("div","sw-top",el("h1","",mark,"SWING"),e&&el("p","",el("span","",e.name),el("b","",left>0?"D-"+left:left===0?"투표일":"투표 끝"))),nav,
       put(el("div","sw-panel",body()),{role:"tabpanel",id:"sw-panel","aria-labelledby":"sw-t-"+tab}),
       el("p","sw-asof",day(data.updated,1)+"까지 확인한 내용입니다."));
