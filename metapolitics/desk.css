@@ -180,3 +180,14 @@ html.desk-view body{margin:0;padding:0}
 .ed-chart .t4{font-size:11px}
 .ed-chart .t5{font-size:10px}
 .ed-chart .strong{font-weight:700}
+/* PRISM: 최종, 가린 값, 시장을 나란히 */
+.ed-odds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:9px 0 8px;padding:8px 0;background:var(--desk-bg)}
+.ed-odds>div{text-align:center}
+.ed-odds>div+div{border-left:1px solid var(--line)}
+.ed-odds dt{font-size:.82rem;color:var(--gray)}
+.ed-odds dd{margin:0;font-size:1.16rem;font-weight:700;line-height:1.45}
+.ed-odds>div:first-child dd{color:var(--red)}
+.ed-table{overflow-x:auto;margin:14px 0}
+.ed-table table{border-collapse:collapse;min-width:100%;font-size:.88rem;line-height:1.5}
+.ed-table :is(th,td){padding:8px 10px 8px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);min-width:4.2em}
+.ed-table :is(th,td):first-child{min-width:9.5em}
