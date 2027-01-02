@@ -851,7 +851,7 @@ html[data-theme=dark] .mpv{--now:#eba38f}
 .paper[data-mode] .prism-archive>.pr-entry time{color:var(--red);font-weight:600;word-break:keep-all}
 .prism-archive .pr-entry time b{display:block;margin:0 0 3px;color:var(--ink);font-weight:650}
 .prism-archive .pr-entry:hover>span{color:var(--red)}
-.paper[data-mode=prism]>main:has(.pr-report){max-width:1120px;inset-inline-end:auto;container-type:inline-size}
+.paper[data-mode=prism]>main:has(.pr-report){max-width:1120px;container-type:inline-size}
 .paper:has(.pr-report) :is(.mp-reviewlist,.mp-menu-row){display:none!important}
 .paper:has(.pr-report) .mast{border-bottom:1px solid var(--line)}
 .paper .story.pr-report{padding:0;margin:0 auto;max-width:none;color:var(--ink);font:400 1rem/1.55 var(--mp);letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;--pr-blue:#174e72;--pr-fade:#536675}
@@ -1030,7 +1030,7 @@ html:has(.pr-report){scroll-padding-top:0}
 @media print{
   html:has(.pr-report),html:has(.pr-report) body,html:has(.pr-report) .paper{page:prism-paper;scrollbar-gutter:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:white!important;color-scheme:light!important;overflow:visible!important}
   html:has(.pr-report) body>:not(#root),.paper:has(.pr-report)>:not(main),.paper:has(.pr-report)>main>:not(.pr-report),.pr-report :is(button,.pr-tools,.pr-index,.pr-end){display:none!important}
-  .paper[data-mode=prism]>main:has(.pr-report){width:auto!important;max-width:none!important;container-type:normal!important;margin:0!important;padding:0!important}
+  .paper[data-mode=prism]>main:has(.pr-report){inset-inline-end:auto!important;width:auto!important;max-width:none!important;container-type:normal!important;margin:0!important;padding:0!important}
   html .paper[data-mode=prism] article.pr-report{--ink:#171b22;--mp-copy:#171b22;--paper:white;--line:#ced5da;--pr-blue:#174e72;--pr-fade:#474d56;--mp-sub:#474d56;--pr-size:10.2pt!important;display:block;color:#171b22;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .pr-report .pr-print{display:block;width:175px!important;height:auto;margin-bottom:15px}
   .pr-report .pr-issue{padding-bottom:8px}
@@ -1134,7 +1134,7 @@ html:has(.pr-report){scroll-padding-top:0}
 .paper:is([data-mode=today],[data-mode=date]) .mp-front:not(.mp-special-front) .mp-front-side:not(:has(>.row:nth-of-type(4)))>.mp-slim .headline>p{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;grid-column:1/-1;margin:10px 0 0!important;font-size:.9375rem;line-height:1.55;color:var(--mp-sub)}
 }
 /* 특별·주간 공통 머리와 최신 정기 보고서 표지 */
-.paper[data-mode=prism]>main:has(>.prism-archive){max-width:1120px;inset-inline-end:auto}
+.paper[data-mode=prism]>main:has(>.prism-archive){max-width:1120px}
 .paper[data-mode=prism] .prism-archive{
   display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
   gap:0 1rem;padding-block:clamp(24px,3.5cqi,42px) clamp(24px,3cqi,40px)
@@ -1169,6 +1169,11 @@ html:has(.pr-report){scroll-padding-top:0}
 @container (max-width:33rem){
   .paper[data-mode] .prism-archive>.pr-lead{margin-inline:calc(-1 * var(--gut));width:auto}
 }
+/* 휴대폰에서는 다른 화면처럼 본문을 2px 왼쪽에 둔다. 표지만 화면 양 끝에 맞춘다(2027-01-02) */
+@media (max-width:767px) and (pointer:coarse){@container (max-width:33rem){
+  .paper[data-mode] .prism-archive>.pr-lead{margin-inline:calc(-1 * var(--gut) + 2px) calc(-1 * var(--gut) - 2px)}
+  .prism-archive .pr-teaser{padding-inline:calc(var(--gut) - 2px) calc(var(--gut) + 2px)}
+}}
 @container (max-width:15.5rem){
   .paper[data-mode=prism] .prism-archive{grid-template-columns:minmax(0,1fr)}
   .prism-archive>.prism-tabs{grid-column:1;grid-row:2;flex-wrap:wrap;margin-top:.4rem}
