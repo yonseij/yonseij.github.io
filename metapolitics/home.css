@@ -1244,3 +1244,7 @@ html:has(.pr-report){scroll-padding-top:0}
 }
 /* 별 다섯 속보: 12시간이 지나면 별표를 다른 기사와 같은 색으로(2027-01-02 발행인 지시) */
 .paper[data-mode] .rating.mp-cool,.paper[data-mode] .rating.mp-cool>span{color:var(--red)!important}
+/* 휴대폰에서 별 넷 아래의 톱도 설명을 그림 위에 둔다. 별 다섯 톱과 같은 차례다(2027-01-02 발행인 결정) */
+@media(max-width:767.98px){.paper:is([data-mode=today],[data-mode=date]) .mp-front-main .mp-top-story:has(>.mp-top-title):has(>.cover .picture){display:flex;flex-direction:column}
+.paper:is([data-mode=today],[data-mode=date]) .mp-front-main .mp-top-story:has(>.mp-top-title):has(>.cover .picture)>.cover{order:1}
+.paper:is([data-mode=today],[data-mode=date]) .mp-front-main .mp-top-story:has(>.mp-top-title):has(>.cover .picture)>.mp-cover-note{order:2}}
