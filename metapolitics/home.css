@@ -1272,3 +1272,5 @@ html.mp-danger{overflow:hidden}.mp-alarm{position:fixed;inset:0;z-index:2000;ove
 @media(min-width:768px){.mp-alarm>div{max-width:720px;padding-top:44px}.mp-alarm .mp-stale{margin:0 0 30px;padding:20px 22px}}
 @media print{.mp-alarm{position:static}}
 .paper[data-mode] .mp-box .mp-do li{position:static;display:grid;grid-template-columns:1.5em minmax(0,1fr);margin:0;padding:10px 0}.paper[data-mode] .mp-box .mp-do li:before{position:static;content:counter(d);color:var(--alert)}.paper[data-mode] .mp-box .mp-do li:only-child{display:block}.paper[data-mode] .mp-box .mp-do li:only-child:before{content:none}
+.mp-why-more{display:none}
+@media(max-width:1023.98px){.mp-why-short:not(.open) .mp-why-rest{display:none}.paper .mp-why-short .mp-why-more{display:inline-flex;align-items:center;min-height:44px;margin:0 0 -14px;padding:0;border:0;background:none;color:var(--red);font:inherit;font-size:.92rem;font-weight:650;cursor:pointer}.paper .mp-why-short p+p{margin-top:6px}}
