@@ -64,13 +64,19 @@ function mpPrismTable(text,key,refs){
       rows.map(([day,event,watch],i)=>h("li",{key:i},
         h("b",null,day),h("div",null,h("strong",null,inline(event)),h("span",null,inline(watch))))));
   }
-  if(refs&&labels.length===5&&labels[2].includes("시장")&&labels[3].includes("시장")&&rows.every(r=>r.length===5)){
-    return h("ol",{key,className:"pr-market","aria-label":"예측시장 경보"},
-      rows.map(([name,at,was,now,end],i)=>h("li",{key:i},
-        h("h3",null,inline(name)),h("dl",null,
-          [[labels[1],at],[labels[4],end],[labels[2],was],[labels[3],now]].map(([label,value],j)=>
-            h("div",{key:j},h("dt",null,label),h("dd",null,inline(value),
-              j>=2&&valid(value)&&h("span",{className:"pr-track","aria-hidden":true},h("span",{style:{width:value}})))))))));
+  // 확률 표. 넷째 칸은 '84% · 한 번이라도 공습하면'이나 '없음'이다.
+  if(refs&&labels[2]==="PRISM 확률"&&labels[3]==="시장 확률"&&rows.every(r=>r.length===4&&valid(r[2]))){
+    const bar=(label,rate,cls)=>h("span",{className:"pr-pair "+cls},h("span",null,label),
+      valid(rate)?h("span",{className:"pr-track","aria-hidden":true},h("span",{style:{width:rate}})):h("span",{className:"pr-none"},"맞는 시장 없음"),
+      valid(rate)&&h("strong",null,rate));
+    return h("ol",{className:"pr-duo",key,"aria-label":"PRISM 확률과 시장 확률"},
+      rows.map(([name,end,rate,market],i)=>{
+        const [value,...note]=market.split(/\s*·\s*/);
+        return h("li",{key:i},
+          h("div",null,h("b",null,inline(name)),h("span",{className:"pr-until"},end,"까지")),
+          h("div",null,bar("PRISM",rate,"pr-ours"),bar("시장",value,"pr-theirs"),
+            note.length>0&&h("span",{className:"pr-remark"},"시장 기준: ",note.join(" · "))));
+      }));
   }
   return h("div",{className:"prism-table",key},h("table",null,
     h("thead",null,h("tr",null,labels.map((t,i)=>h("th",{scope:"col",key:i},t)))),
@@ -122,14 +128,7 @@ function mpPrismSections(md){
     if(text.startsWith("|")){
       const [labels,...data]=mpPrismRows(text);
       if(!data.length)continue;
-      if(labels[2]==="PRISM 확률"){
-        rates=data;
-        if(section.name.startsWith("켜져 있는 경보")){
-          section.name="켜져 있는 경보";
-          const intro=section.blocks.findIndex(t=>!t.startsWith("|")&&/PRISM.*확률/.test(t));
-          section={name:"확률",blocks:intro<0?[]:section.blocks.splice(intro)};
-        }
-      }
+      if(labels[2]==="PRISM 확률")rates=data;
     }
     if(parts.at(-1)!==section)parts.push(section);
     if(minor){section.blocks.push(minor);minor=null}
@@ -139,7 +138,7 @@ function mpPrismSections(md){
 }
 function mpPrismKey({rates}){
   // 같은 사건의 기한별 전망을 먼저 비교한다. 한 건뿐이면 첫 두 항목을 쓴다.
-  const h=mpPrismEl,rows=rates.filter(r=>r.length===3&&/^\d+(?:\.\d+)?%$/.test(r[2])&&parseFloat(r[2])<=100);
+  const h=mpPrismEl,rows=rates.filter(r=>r.length>=3&&/^\d+(?:\.\d+)?%$/.test(r[2])&&parseFloat(r[2])<=100);
   if(!rows.length) return null;
   const pair=rows.filter(r=>r[0]===rows[0][0]),same=pair.length>1||rows.length===1;
   const when=s=>s.replace(/\d+/g,d=>d.padStart(4,"0"));
