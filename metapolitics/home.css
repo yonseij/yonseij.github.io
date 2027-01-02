@@ -1204,8 +1204,8 @@ html:has(.pr-report){scroll-padding-top:0}
 .paper[data-mode] .mp-alert.story-card.feature{padding:0 0 22px;margin:0;border:0;container-type:inline-size;min-width:0}
 .paper[data-mode] .mp-alert .mp-alert-tag{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-height:36px;margin:0 0 6px}
 .paper[data-mode] .mp-alert-tag>b{font-size:.9rem;font-weight:700;color:var(--ink)}
-.paper[data-mode] .mp-alert.story-card .mp-alert-tag .rating{margin:0!important;font-size:.9rem;color:var(--ink);letter-spacing:0}
-.paper[data-mode] .mp-alert.story-card .mp-alert-tag .rating>span{color:var(--ink);font-size:.86rem;letter-spacing:0}
+.paper[data-mode] .mp-alert.story-card .mp-alert-tag .rating{margin:0!important;font-size:.9rem;color:var(--alert);letter-spacing:0}
+.paper[data-mode] .mp-alert.story-card .mp-alert-tag .rating>span{color:var(--alert);font-size:.86rem;letter-spacing:0}
 .paper[data-mode] .mp-alert.story-card .mp-alert-tag .rating.level-6,.paper .story.rank-6 .rowmeta .rating.level-6{color:var(--alert);font-weight:700;letter-spacing:0}
 .paper[data-mode] .mp-alert-tag time{margin-left:auto;font-size:.84rem;color:var(--gray);white-space:nowrap}
 .paper[data-mode] .mp-front .mp-alert.story-card.feature .headline h2,.paper[data-mode] .mp-alert .headline h2{font-size:clamp(1.72rem,7.9cqi,2.5rem);line-height:1.28;letter-spacing:-.038em;font-weight:760}
@@ -1238,3 +1238,5 @@ html:has(.pr-report){scroll-padding-top:0}
 .paper[data-mode] .mp-alert .mp-why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 44px}
 .paper[data-mode] .mp-alert .mp-why p+p{margin-top:0}
 }
+/* 별 다섯 속보: 12시간이 지나면 별표를 다른 기사와 같은 색으로(2027-01-02 발행인 지시) */
+.paper[data-mode] .rating.mp-cool,.paper[data-mode] .rating.mp-cool>span{color:var(--red)!important}
