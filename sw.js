@@ -110,3 +110,19 @@ self.addEventListener("message", e => {
     await trim();
   })());
 });
+
+/* 속보 알림. 보내는 쪽은 seal/push.mjs다. iOS 18.4부터는 기기가 바로 띄우므로 이 부분을 거치지 않을 수 있다 */
+self.addEventListener("push", e => {
+  let n = {}; try { n = e.data.json().notification || {}; } catch (x) {}
+  e.waitUntil(self.registration.showNotification(n.title || "MetaPolitics", { body: n.body || "", tag: n.tag || "mp", lang: "ko", icon: "/metapolitics/icon-192-c.png", data: { url: n.navigate || "/metapolitics/" } }));
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const u = new URL((e.notification.data || {}).url || "/metapolitics/", self.location.origin);
+  if (u.origin !== self.location.origin) return;
+  e.waitUntil((async () => {
+    const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true }), c = all.find(x => new URL(x.url).pathname === "/metapolitics/");
+    if (c) { c.postMessage({ mp: "go", hash: u.hash }); return c.focus(); }
+    return self.clients.openWindow(u.href);
+  })());
+});

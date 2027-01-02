@@ -3,6 +3,7 @@
    한 번 맞히면 그 브라우저가 열쇠를 기억한다. 비밀번호가 바뀌면 KID가 바뀌어 모두에게 다시 묻는다.
    모양: 제호의 프리즘과 선 하나. 글자를 넣을 때마다 선에 빛이 번진다.
    맞히면 선이 화면 끝까지 펼쳐지고 그 선에서 제호가 떠올라, 지면의 제호 자리로 옮겨 앉는다(reveal). seal.mjs가 SALT, KID, N을 채운다. */
+window.MP_VAPID="BMRGYGPBkiPFkwvvSpF7HjPwoEvr7-1wBOwoP2z9vJz_s1b9zCkyKGAbSqotC9XczfzPi3AUq6shI1MSJtwDAjg"; /* 속보 알림의 공개 열쇠. app.js가 쓴다 */
 (function(){
 var SALT="9c1f6b0e52d84a37a1c0f4e97b35d268",HASH="e2e662e3256c4dfeb6ba9d37",N=600000,KEY="mp:key",d=document,h=d.documentElement,raw=null,wait=[];
 function get(s){try{var v=window[s].getItem(KEY)||"";return v.slice(0,HASH.length+1)===HASH+":"?v.slice(HASH.length+1):""}catch(e){return ""}}
