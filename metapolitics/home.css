@@ -1193,3 +1193,32 @@ html:has(.pr-report){scroll-padding-top:0}
 .paper .mp-minword small{display:inline!important;font-size:max(.75rem,.62em);font-weight:400;letter-spacing:0;color:var(--mp-sub,var(--gray));font-variant-numeric:tabular-nums}
 .paper .prism-archive .pr-teaser>div>span.pr-min{font-size:.885rem;color:#d7e0e7;font-weight:450}
 .paper .pr-edition .pr-min{color:inherit;font-weight:inherit;border-inline-start:1px solid var(--line);padding-inline-start:.65em}
+
+/* 5·6단계 속보와 호외(2026-12-31 발행인 결정). 6단계 제목이 가장 크고 5단계는 그보다 작다 */
+.paper[data-mode] .mp-alert.story-card.feature{padding:0 0 22px;margin:0;border:0;container-type:inline-size;min-width:0}
+.paper[data-mode] .mp-alert .mp-alert-tag{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;min-height:36px;margin:0 0 6px}
+.paper[data-mode] .mp-alert-tag>b{font-size:.9rem;font-weight:700;color:var(--ink)}
+.paper[data-mode] .mp-alert.story-card .mp-alert-tag .rating{margin:0!important;font-size:.9rem;color:var(--ink);letter-spacing:0}
+.paper[data-mode] .mp-alert.story-card .mp-alert-tag .rating>span{color:var(--ink);font-size:.86rem;letter-spacing:0}
+.paper[data-mode] .mp-alert.story-card .mp-alert-tag .rating.level-6,.paper .story.rank-6 .rowmeta .rating.level-6{color:var(--alert);font-weight:700;letter-spacing:0}
+.paper[data-mode] .mp-alert-tag time{margin-left:auto;font-size:.84rem;color:var(--gray);white-space:nowrap}
+.paper[data-mode] .mp-front .mp-alert.story-card.feature .headline h2,.paper[data-mode] .mp-alert .headline h2{font-size:clamp(1.72rem,7.9cqi,2.5rem);line-height:1.28;letter-spacing:-.038em;font-weight:760}
+.paper[data-mode] .mp-front .mp-alert.story-card.feature.rank-6 .headline h2,.paper[data-mode] .mp-alert.rank-6 .headline h2{font-size:clamp(2.05rem,9.6cqi,3.05rem);line-height:1.24;font-weight:800}
+.paper[data-mode] .mp-alert.story-card.feature .headline>p{font-size:1.06rem;line-height:1.6;margin-top:10px;color:var(--ink)}
+.paper[data-mode] .mp-alert>.cover{display:block;margin-top:16px}
+.paper[data-mode] .mp-alert>.cover .picture{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.mp-boxes{margin-top:20px}.story .mp-boxes{margin:20px 0 26px}
+.mp-box{border-top:2px solid var(--ink);padding:12px 0 14px}
+.paper .mp-box h3{font-size:.95em;font-weight:800;line-height:1.4;letter-spacing:-.01em;margin:0 0 8px;color:var(--ink)}
+.mp-box p,.mp-box li,.mp-box dd,.mp-box dt{font-size:1rem;line-height:1.62;word-break:keep-all;color:var(--ink);margin:0}
+.mp-box p+p{margin-top:8px}.mp-box p b{font-weight:800}
+.mp-box dl{display:grid;grid-template-columns:fit-content(7.4em) minmax(0,1fr);gap:0 14px;margin:0}
+.mp-box dl>div{display:grid;grid-template-columns:subgrid;grid-column:1/-1;padding:8px 0;border-top:1px solid var(--line)}
+.mp-box dl>div:first-child{border-top:0;padding-top:0}
+.mp-box dt{font-weight:600;color:var(--gray);font-size:.92rem;font-variant-numeric:tabular-nums}
+.mp-box ul{list-style:none;margin:0;padding:0}
+.mp-box li{position:relative;padding-left:16px}.mp-box li+li{margin-top:6px}
+.mp-box li:before{content:"?";position:absolute;left:0;font-weight:800;color:var(--gray)}
+.mp-why-deep{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:10px;border-top:1px solid var(--line);color:var(--ink)}
+.mp-why-deep b{flex:none;font-size:.88rem;font-weight:700;color:var(--red)}.mp-why-deep span{min-width:0;font-size:.96rem;line-height:1.45}.mp-why-deep svg{margin-left:auto;flex:none}
+.mp-rate-star.mp-rate-name{letter-spacing:0;font-weight:700}
