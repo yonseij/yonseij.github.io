@@ -191,7 +191,7 @@ function mpPrismReport({item,back}){
           h("strong",{lang:"en"},"PRISM"),h("b",null,item.label),
           h("div",{className:"pr-edition"},h("span",null,issue),h("time",{dateTime:item.date},Lr(item.date)),h("span",{className:"pr-min"},mpPrismMin(item.md)+"분"))),
         h("div",{className:"pr-cover"},
-          h("div",null,h("h1",null,item.reportTitle||item.title),item.summary&&h("p",null,item.summary)),
+          h("div",null,h("h1",null,item.reportTitle||item.title),(item.reportSummary||item.summary)&&h("p",null,item.reportSummary||item.summary)),
           lead,h(mpPrismKey,{rates}))),
       indexed&&h("div",{className:"pr-index",id:"pr-contents",tabIndex:-1,style:{gridRow:"2 / span "+parts.length}},
         h("b",null,"차례"),h("ol",{"aria-label":"보고서 차례"},sections.map(({name},i)=>h("li",{key:i},
@@ -259,7 +259,7 @@ function fw({reports,go}){
       h("div",{className:"pr-teaser"},
         h("div",{id:"pr-lead-issue"},h("b",null,f.label," ",issue),h("time",{dateTime:f.date},Lr(f.date)),h("span",{className:"pr-min"},mpPrismMin(f.md)+"분")),
         h("h2",{id:"pr-lead-title"},title),
-        f.summary&&h("p",null,f.summary),
+        (f.reportSummary||f.summary)&&h("p",null,f.reportSummary||f.summary),
         h("strong",null,"보고서 읽기",h("span",{"aria-hidden":true},"→"))));
   }
   return h("section",{className:"prism-archive"},h("h1",null,"PRISM"),
