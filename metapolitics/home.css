@@ -604,16 +604,17 @@ html[data-theme=dark] .mpv{--now:#eba38f}
 .mpv-head button[aria-pressed=true]{color:var(--ink)!important;font-weight:600!important}
 .mpv-head button+button:before{content:"/";margin:0 8px;color:var(--gray);font-weight:400}
 .mpv ol{list-style:none;margin:0;padding:0}
-.mpv li+li{border-top:1px solid var(--line)}
-.mpv li a{display:grid;color:inherit;text-decoration:none}
-.mpv li time{font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mpv li time b{margin-left:14px;font-weight:inherit}
-.mpv li a>span{font-size:1rem;color:var(--red);white-space:nowrap}
-.mpv li strong{font-size:1.3125rem;line-height:1.4;font-weight:680;letter-spacing:-.04em}
-.mpv li.is-fix strong{font-weight:600}
-.mpv li em{font-style:normal;font-size:.875rem;color:var(--gray);white-space:nowrap}
-.mpv li em i{font-style:normal;margin-left:12px}
-.mpv li a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+/* 날짜는 하루에 한 번만 왼쪽에 적고, 제목을 먼저, 종류와 시각은 그 아래 작게 둔다. 수정 내역은 기사 제목보다 작고 가볍게 */
+.mpv li{display:grid;grid-template-columns:4rem minmax(0,1fr);border-top:1px solid var(--line);padding:20px 0}
+.mpv li:first-child{border-top:0;padding-top:8px}
+.mpv li time{font-size:1rem;line-height:1.6rem;font-weight:680;letter-spacing:-.02em;color:var(--now);white-space:nowrap;font-variant-numeric:proportional-nums}
+.mpv li time small{display:block;font-size:.8125rem;line-height:1.3;font-weight:400;color:var(--gray)}
+.mpv li a{display:block;color:inherit;text-decoration:none}
+.mpv li a+a{margin-top:20px}
+.mpv li strong{display:block;font-size:1.14rem;line-height:1.6rem;font-weight:680;letter-spacing:-.04em}
+.mpv li a>span{display:block;margin-top:5px;font-size:.84rem;line-height:1.4;color:var(--gray)}
+.mpv li a.is-fix strong{font-size:.98rem;line-height:1.55;font-weight:450;letter-spacing:-.02em;color:var(--mp-sub,#474d56);text-wrap:wrap}
+@media (hover:hover){.mpv li a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}}
 .mpv-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:24px;font-size:.94rem;color:var(--red)}
 .paper[data-mode=topics] .mpd:has(.mpv){padding:0}
 @media (min-width:1024px){
@@ -627,18 +628,21 @@ html[data-theme=dark] .mpv{--now:#eba38f}
 .mpv-next>span{grid-column:1/-1}
 .mpv-next time{font-size:4.19rem}
 .mpv-next p{--g:0px}
-.mpv li a{grid-template-columns:164px 176px minmax(0,1fr) 100px;align-items:baseline;padding:15px 0}
-.mpv li em{text-align:right}
+.mpv li{grid-template-columns:164px minmax(0,1fr);padding:20px 0}
+.mpv li time{font-size:1.14rem;line-height:1.84rem}
+.mpv li time small{display:inline;margin-left:8px;font-size:.94rem}
+.mpv li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:baseline}
+.mpv li a+a{margin-top:16px}
+.mpv li strong{font-size:1.3125rem;line-height:1.84rem}
+.mpv li a.is-fix strong{font-size:1.06rem}
+.mpv li a>span{margin:0;font-size:.94rem}
 }
 @media (max-width:1023px){
 .mpv-top{display:flex;flex-direction:column;padding:24px 0 32px}
 .mpv-text{display:contents}
 .mpv-kick{order:1}.mpv h1{order:2}.mpv figure{order:3;margin-top:24px}.mpv-now{order:4}.mpv-next{order:5;margin-top:32px;border-top:1px solid var(--line);padding-top:24px}
 .mpv h1{--g:16px}
-.mpv li a{grid-template-columns:auto auto 1fr;gap:4px 10px;padding:16px 0;align-items:baseline}
-.mpv li time,.mpv li a>span{font-size:.875rem}
-.mpv li em{text-align:right;font-size:.8125rem}
-.mpv li strong{grid-column:1/-1;grid-row:2;font-size:1.14rem;margin-top:4px}
+.mpv-head{justify-content:space-between}
 }
 /* 기사면 */
 .paper[data-mode] .story .mp-kick,.paper[data-mode] .story .mp-kick span{font-size:.94rem!important;font-weight:650!important;letter-spacing:-.01em;color:var(--red)!important;line-height:1.25}
